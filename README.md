@@ -43,4 +43,3 @@ All data lives inside one `<script>` block in [`index.html`](index.html):
 
 - **GitHub Pages:** Fork or push this repo, open **Settings → Pages**, and serve the `main` branch root (`/`).
 - **Netlify Drop:** Drag this folder onto https://app.netlify.com/drop (honors `_headers` and `robots.txt`).
-- **Cloudflare Pages:** Run `./deploy-cloudflare.sh [project-name]` or upload the folder via Direct Upload (honors `_headers` and `robots.txt`).

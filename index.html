@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Rhapsody Rd &amp; Bethel Blacktop Evolution (1970–2026)</title>
+  <style>
+    /* Standalone Semantic Theme Tokens (Light default + System Dark + Manual Toggle) */
+    :root {
+      --background: #f6f7f9;
+      --card: #ffffff;
+      --card-border: #e2e6ec;
+      --border: #cfd6e0;
+      --foreground: #141923;
+      --muted-foreground: #525f73;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2f7;
+      --secondary-foreground: #1f2937;
+      --link: #0284c7;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #7c3aed;
+      --chart-3: #0891b2;
+      --chart-4: #d97706;
+      --chart-5: #be123c;
+      --op-unsplit: 0.18;
+      --op-split: 0.28;
+      --op-storm: 0.36;
+      --parcel-stroke: #64748b;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.08);
+      --shadow-sticky: 0 8px 22px rgba(15, 23, 42, 0.14);
+      --shadow-active: 0 6px 20px rgba(37, 99, 235, 0.14);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0d121a;
+        --card: #151c27;
+        --card-border: #283447;
+        --border: #3a4a62;
+        --foreground: #f8fafc;
+        --muted-foreground: #a8b9cf;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --secondary: #222c3c;
+        --secondary-foreground: #e2e8f0;
+        --link: #38bdf8;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #c084fc;
+        --chart-3: #22d3ee;
+        --chart-4: #fbbf24;
+        --chart-5: #fb7185;
+        --op-unsplit: 0.26;
+        --op-split: 0.40;
+        --op-storm: 0.50;
+        --parcel-stroke: #94a3b8;
+        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.38);
+        --shadow-sticky: 0 10px 26px rgba(0, 0, 0, 0.58);
+        --shadow-active: 0 6px 22px rgba(96, 165, 250, 0.18);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --background: #0d121a;
+      --card: #151c27;
+      --card-border: #283447;
+      --border: #3a4a62;
+      --foreground: #f8fafc;
+      --muted-foreground: #a8b9cf;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --secondary: #222c3c;
+      --secondary-foreground: #e2e8f0;
+      --link: #38bdf8;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #c084fc;
+      --chart-3: #22d3ee;
+      --chart-4: #fbbf24;
+      --chart-5: #fb7185;
+      --op-unsplit: 0.26;
+      --op-split: 0.40;
+      --op-storm: 0.50;
+      --parcel-stroke: #94a3b8;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.38);
+      --shadow-sticky: 0 10px 26px rgba(0, 0, 0, 0.58);
+      --shadow-active: 0 6px 22px rgba(96, 165, 250, 0.18);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* Layout Container (no overflow on ancestors so position: sticky always works!) */
+    body.has-fullscreen {
+      overflow: hidden;
+    }
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 6px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .page { padding: 24px 24px 40px; gap: 22px; }
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .site-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-foreground);
+    }
+    .eyebrow svg {
+      width: 16px;
+      height: 16px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 4px 0 4px;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+    }
+    @media (min-width: 640px) {
+      h1 { font-size: 30px; }
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    @media (min-width: 640px) {
+      .card { padding: 16px; }
+    }
+
+    .ctrl-btn, .era-btn, .parcel-chip {
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease;
+      cursor: pointer;
+    }
+    .ctrl-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .ctrl-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .ctrl-btn.secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+    .ctrl-btn.pill {
+      border-radius: 999px;
+      padding: 6px 11px;
+    }
+    .ctrl-btn.compact {
+      padding: 5px 9px;
+      border-radius: 7px;
+    }
+    .btn-active {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+    }
+
+    /* Playback & Scrubber Bar */
+    .scrubber {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .scrubber-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 1120px) {
+      .scrubber-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 12px;
+    }
+    .stat-label {
+      color: var(--muted-foreground);
+      margin-right: 3px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--background);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .era-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      white-space: nowrap;
+    }
+    .era-btn {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+
+    /* 2-Column Scrollytelling Stage: flex-col on <1024px so sticky sticks across ENTIRE story feed! */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .left-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .is-pinned-mobile {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .right-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    @media (min-width: 1024px) {
+      .stage {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+      }
+      .left-stage {
+        grid-column: span 8 / span 8;
+        position: sticky;
+        top: 12px;
+      }
+      .right-stage {
+        grid-column: span 4 / span 4;
+      }
+      .pin-only-mobile {
+        display: none !important;
+      }
+    }
+
+    /* Map Card */
+    .map-card {
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 6px;
+    }
+    .is-pinned-mobile .map-card {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      box-shadow: var(--shadow-sticky);
+    }
+    @media (min-width: 640px) {
+      .map-card { padding: 14px 16px; gap: 10px; }
+      .is-pinned-mobile .map-card { border-radius: 14px; }
+    }
+    /* Fullscreen map overlay mode */
+    .map-card.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      border-radius: 0 !important;
+      border: none;
+      background: var(--background);
+      padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      gap: 10px;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+    .map-card.is-fullscreen .svg-scroll {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      min-height: 240px;
+    }
+    .map-card.is-fullscreen #rhapsody-map:not(.is-zoomed-1):not(.is-zoomed-2) {
+      max-height: 100%;
+      width: 100%;
+      height: auto;
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px 8px;
+      font-size: 12px;
+    }
+    .map-toolbar-left, .map-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .era-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .inline-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chips-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      min-height: 22px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+    .chips-inner {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .chips-row, .chips-inner {
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow-x: visible;
+      }
+    }
+    .change-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      flex-shrink: 0;
+    }
+
+    /* Smart 3-level Zoom: Fit (1x) -> 1.7x (680px) -> 2.4x (980px) */
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--background);
+    }
+    #rhapsody-map {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #rhapsody-map.is-zoomed-1 {
+      min-width: 680px;
+    }
+    #rhapsody-map.is-zoomed-2 {
+      min-width: 980px;
+    }
+    .svg-halo {
+      paint-order: stroke fill;
+      stroke: var(--background);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    /* Live Caption: hidden on <640px while manually scrolling; visible during Play, Fullscreen, or >=640px */
+    .live-caption {
+      display: none;
+      border-radius: 9px;
+      border: 1px solid var(--card-border);
+      background: var(--background);
+      padding: 7px 10px;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .map-card.is-playing .live-caption,
+    .map-card.is-fullscreen .live-caption {
+      display: flex;
+    }
+    @media (min-width: 640px) {
+      .live-caption { display: flex; }
+    }
+    .live-caption-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #live-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--foreground);
+      line-height: 1.3;
+    }
+    @media (min-width: 640px) {
+      #live-title { font-size: 13.5px; }
+    }
+    #live-category {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    #live-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      #live-desc {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+      }
+    }
+
+    /* Collapsible legend (<details>) — collapsed by default on <640px, open on>=640px */
+    .legend-details summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .legend-details summary::-webkit-details-marker { display: none; }
+    .legend-details summary::before {
+      content: "▸";
+      display: inline-block;
+      transition: transform 160ms ease;
+    }
+    .legend-details[open] summary::before {
+      transform: rotate(90deg);
+    }
+    @media (min-width: 640px) {
+      .legend-details summary { display: none; }
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      padding-top: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .legend-push { margin-left: auto; }
+    }
+    .family-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Inspector: bottom-sheet drawer on <1024px (hidden by default); inline collapsible card on >=1024px */
+    .insp-overlay {
+      display: none;
+    }
+    .insp-overlay.is-open {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+    }
+    .insp-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+    }
+    .insp-card {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      max-height: 78vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 18px 18px 0 0;
+      padding: 14px 16px max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+      animation: sheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(36px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .insp-close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .insp-desktop-toggle {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .insp-overlay,
+      .insp-overlay.is-open {
+        display: block;
+        position: static;
+        inset: auto;
+        z-index: auto;
+      }
+      .insp-backdrop,
+      .insp-close-btn {
+        display: none !important;
+      }
+      .insp-desktop-toggle {
+        display: inline-flex;
+      }
+      .insp-card {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: none;
+        animation: none;
+      }
+    }
+    .insp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .insp-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      min-width: 0;
+    }
+    .insp-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-foreground);
+    }
+    #insp-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .insp-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .insp-banner {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .insp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-size: 12px;
+    }
+    @media (min-width: 640px) {
+      .insp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .insp-kv {
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--background);
+      padding: 6px 10px;
+    }
+    .insp-kv dt {
+      color: var(--muted-foreground);
+      font-size: 12px;
+    }
+    .insp-kv dd {
+      margin: 2px 0 0;
+      font-weight: 600;
+      color: var(--foreground);
+      line-height: 1.35;
+    }
+    .insp-chain-wrap {
+      border-top: 1px solid var(--card-border);
+      padding-top: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .insp-chain-wrap p {
+      margin: 2px 0 0;
+      color: var(--foreground);
+      line-height: 1.45;
+    }
+    .insp-note {
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--background);
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+    }
+
+    /* Story Feed */
+    .feed-intro h2 {
+      margin: 0 0 2px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .feed-intro p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .story-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .story-chapter {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+      transition: border-color 220ms ease, opacity 260ms ease, box-shadow 220ms ease;
+    }
+    .story-chapter.is-active {
+      border: 2px solid var(--primary);
+      opacity: 1;
+      box-shadow: var(--shadow-active);
+    }
+    .story-chapter:not(.is-active) {
+      opacity: 0.84;
+    }
+    .story-chapter:not(.is-active):hover {
+      opacity: 1;
+      border-color: var(--primary);
+    }
+    .chapter-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .chapter-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .chapter-year {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+    .chapter-cat {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .chapter-step {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .chapter-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--foreground);
+    }
+    .chapter-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-foreground);
+    }
+    .chapter-bullets {
+      margin: 0;
+      padding: 8px 0 0;
+      list-style: none;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--foreground);
+    }
+    .chapter-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.45;
+    }
+    .bullet-dot {
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .chapter-focus {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--card-border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .parcel-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+    }
+    .parcel-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Bottom 4-Card Summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .summary-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .summary-card.highlight {
+      border: 2px solid var(--success);
+    }
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .summary-pill {
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .summary-card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .summary-card p, .summary-card ul {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted-foreground);
+      line-height: 1.5;
+    }
+    .summary-card ul {
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .summary-card strong { color: var(--foreground); }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* SVG Animations */
+    .parcel-shape {
+      cursor: pointer;
+      transition: fill 550ms ease, fill-opacity 450ms ease, stroke 260ms ease, stroke-width 260ms ease, filter 180ms ease;
+    }
+    .parcel-shape:hover { filter: brightness(1.08); }
+    .marker-label-group { transition: opacity 420ms ease; pointer-events: none; }
+    .marker-structure { pointer-events: none; transition: opacity 320ms ease; }
+    .pop-inner { transform-box: fill-box; transform-origin: center; }
+    .is-popping .pop-inner { animation: housePop 560ms cubic-bezier(0.22, 1.4, 0.36, 1) both; }
+    .road-main { transition: stroke-width 600ms ease, opacity 600ms ease; }
+    .drive-path { stroke-dasharray: 100; transition: stroke-dashoffset 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease; }
+    .wwa-pipe { stroke-dasharray: 100; transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms ease; }
+    .wwa-dot { transition: opacity 400ms ease 450ms, transform 420ms cubic-bezier(0.22, 1.35, 0.36, 1) 450ms; transform-box: fill-box; transform-origin: center; }
+    .farms-layer { transition: opacity 350ms ease; }
+    .year-swap { animation: yearSwap 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .fx-pulse { fill: none; pointer-events: none; animation: parcelPulse 980ms ease-out forwards; }
+    .fx-split { fill: none; pointer-events: none; stroke-dasharray: 100; animation: splitSweep 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-ripple { fill: none; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: wellRipple 1150ms cubic-bezier(0.18, 0.9, 0.3, 1) forwards; }
+    .fx-callout { pointer-events: none; animation: calloutPop 1850ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes parcelPulse {
+      0% { stroke-width: 1.5; stroke-opacity: 0.95; }
+      45% { stroke-width: 8; stroke-opacity: 0.72; }
+      100% { stroke-width: 14; stroke-opacity: 0; }
+    }
+    @keyframes splitSweep {
+      0% { stroke-dashoffset: 100; stroke-opacity: 1; }
+      75% { stroke-dashoffset: 0; stroke-opacity: 0.9; }
+      100% { stroke-dashoffset: 0; stroke-opacity: 0; }
+    }
+    @keyframes housePop {
+      0% { transform: scale(0.18); opacity: 0; }
+      62% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes wellRipple {
+      0% { transform: scale(0.55); opacity: 0.95; stroke-width: 2.8; }
+      100% { transform: scale(3.2); opacity: 0; stroke-width: 0.8; }
+    }
+    @keyframes calloutPop {
+      0% { transform: translateY(8px) scale(0.88); opacity: 0; }
+      16% { transform: translateY(-2px) scale(1.03); opacity: 1; }
+      32% { transform: translateY(-4px) scale(1); opacity: 1; }
+      78% { transform: translateY(-7px) scale(1); opacity: 0.95; }
+      100% { transform: translateY(-13px) scale(0.96); opacity: 0; }
+    }
+    @keyframes yearSwap {
+      0% { opacity: 0.35; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .fx-pulse, .fx-split, .fx-ripple, .fx-callout { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div>
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          <span>Section 31, Township 16N, Range 31W · Farmington, AR</span>
+        </div>
+        <h1>Rhapsody Rd &amp; Bethel Blacktop Evolution (1970–2026)</h1>
+        <p class="subtitle">17 Detailed Chapters · Animated 16-Parcel Map &amp; 3 Original 1970 Farms</p>
+      </div>
+      <div class="header-meta">
+        <span class="badge">17 Chapters</span>
+        <span class="badge">16 Parcels</span>
+        <span class="badge">3 Historic Farms</span>
+        <button type="button" id="btn-theme" class="ctrl-btn pill" aria-label="Toggle color theme">🌙 Dark</button>
+      </div>
+    </header>
+
+    <!-- Playback & Scrubber Bar -->
+    <section class="card scrubber" aria-label="Era timeline controls">
+      <div class="scrubber-top">
+        <div class="btn-row">
+          <button type="button" id="btn-prev" class="ctrl-btn">← Prev</button>
+          <button type="button" id="btn-play" class="ctrl-btn primary">▶ Play Story</button>
+          <button type="button" id="btn-next" class="ctrl-btn">Next →</button>
+          <button type="button" id="btn-jump" class="ctrl-btn secondary">Jump to 2026</button>
+        </div>
+
+        <div class="stats-row">
+          <div><span class="stat-label">Year:</span><strong id="stat-year" class="mono tabular" style="color: var(--primary);">1970</strong></div>
+          <div><span class="stat-label">Rhapsody Homes:</span><strong id="stat-houses" class="mono tabular">0</strong></div>
+          <div><span class="stat-label">Family:</span><strong id="stat-family" class="mono tabular" style="color: var(--success);">0 homes</strong></div>
+          <div><span class="stat-label">Wells:</span><strong id="stat-wells" class="mono tabular" style="color: var(--link);">0</strong></div>
+          <div><span class="stat-label">Road:</span><strong id="stat-road">Unimproved Easement</strong></div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="timeline-progress" class="progress-fill" style="width: 6%;"></div>
+      </div>
+
+      <div id="era-bar" class="era-bar" role="tablist" aria-label="Select historical chapter"></div>
+    </section>
+
+    <!-- 2-Column Scrollytelling Stage -->
+    <section class="stage" aria-label="Interactive scrollytelling evolution stage">
+
+      <!-- Sticky Map + Compact Inspector -->
+      <div id="left-stage" class="left-stage is-pinned-mobile">
+        <div id="map-card" class="card map-card">
+          <div class="map-toolbar">
+            <div class="map-toolbar-left">
+              <span id="map-era-label" class="era-pill">1970</span>
+              <span id="map-chapter-step" class="tabular" style="color: var(--muted-foreground);">Ch. 1 / 17</span>
+              <div class="inline-controls">
+                <button type="button" id="map-prev" aria-label="Previous chapter" class="ctrl-btn compact">←</button>
+                <button type="button" id="map-play" class="ctrl-btn compact primary">▶ Play</button>
+                <button type="button" id="map-next" aria-label="Next chapter" class="ctrl-btn compact">→</button>
+              </div>
+            </div>
+            <div class="map-toolbar-right">
+              <button type="button" id="btn-zoom" class="ctrl-btn pill compact">🔍 1×</button>
+              <button type="button" id="btn-fullscreen" class="ctrl-btn pill compact">⛶ Full</button>
+              <button type="button" id="btn-pin" class="ctrl-btn pill compact pin-only-mobile">📌 Pinned</button>
+              <button type="button" id="btn-farms" class="ctrl-btn pill compact">✓ 1970 Farms</button>
+            </div>
+          </div>
+
+          <div class="chips-row" aria-live="polite">
+            <span style="color: var(--muted-foreground); font-weight: 600; flex-shrink: 0;">Changed:</span>
+            <div id="change-chips" class="chips-inner"></div>
+          </div>
+
+          <div class="svg-scroll">
+            <svg id="rhapsody-map" viewBox="0 0 980 590" role="img" aria-label="16-parcel animated map showing Illinois Creek, Carl Odom's 34.55-acre wedge, 14477 Al Odom Trust, Bethel Blacktop Rd, Rhapsody Rd, 4-inch WWA water main, and the 3 original 1970 farms">
+              <!-- Excluded tract west of Illinois Creek (12405) -->
+              <polygon points="8,18 108,18 94,88 68,188 44,296 56,358 8,358"
+                       fill="var(--muted-foreground)" fill-opacity="0.06" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+              <text x="24" y="198" font-size="12" fill="var(--muted-foreground)" transform="rotate(-76 24 198)" text-anchor="middle">12405 (W of Creek)</text>
+
+              <!-- North Section Line label -->
+              <text x="220" y="13" font-size="12" fill="var(--muted-foreground)" text-anchor="middle">Sec 31 North Line</text>
+
+              <!-- Persistent Parcel Shapes Layer -->
+              <g id="layer-parcels"></g>
+
+              <!-- Illinois Creek -->
+              <path d="M 108 18 L 94 88 L 68 188 L 44 296 L 56 358"
+                    fill="none" stroke="var(--chart-3)" stroke-width="5" stroke-linecap="round" opacity="0.72" />
+              <path d="M 108 18 L 94 88 L 68 188 L 44 296 L 56 358"
+                    fill="none" stroke="var(--card)" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.6" />
+              <rect x="14" y="298" width="102" height="21" rx="4" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1" />
+              <text x="65" y="313" font-size="12" font-weight="600" fill="var(--chart-3)" text-anchor="middle">Illinois Creek</text>
+
+              <!-- Bethel Blacktop Rd (CR 62) -->
+              <path d="M 968 34 L 700 56 L 464 78 L 336 98 L 232 128 L 176 182 L 136 268 L 84 356 L 56 540"
+                    fill="none" stroke="var(--muted-foreground)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="0.30" />
+              <path d="M 968 34 L 700 56 L 464 78 L 336 98 L 232 128 L 176 182 L 136 268 L 84 356 L 56 540"
+                    fill="none" stroke="var(--card)" stroke-width="1.4" stroke-dasharray="8 8" opacity="0.82" />
+              <rect x="346" y="41" width="232" height="25" rx="5" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+              <text x="462" y="58" font-size="13" font-weight="700" fill="var(--foreground)" text-anchor="middle">Bethel Blacktop Rd (CR 62)</text>
+
+              <!-- Rhapsody Road (WC 3631) -->
+              <g id="layer-roads">
+                <path id="road-main-bg" class="road-main" d="M 84 356 L 336 364 L 584 364 Q 595 364 595 352 L 595 212"
+                      fill="none" stroke="var(--muted-foreground)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+                <path id="road-main-dash" class="road-main" d="M 84 356 L 336 364 L 584 364 Q 595 364 595 352 L 595 212"
+                      fill="none" stroke="var(--card)" stroke-width="1.4" stroke-dasharray="7 7" opacity="0.65" />
+                <!-- 14490 driveway along east edge of 14482 -->
+                <path id="drive-14490" class="drive-path" pathLength="100" d="M 452 364 L 452 238 Q 452 214 426 214 L 408 214"
+                      fill="none" stroke="var(--warning)" stroke-width="2.5" style="stroke-dashoffset: 100; opacity: 0.25;" />
+                <!-- 14553 curving driveway -->
+                <path id="drive-14553" class="drive-path" pathLength="100" d="M 148 456 Q 214 428 294 364"
+                      fill="none" stroke="var(--muted-foreground)" stroke-width="2.5" style="stroke-dashoffset: 100; opacity: 0;" />
+                <!-- 14420 driveway west across 14435 -->
+                <path id="drive-14420" class="drive-path" pathLength="100" d="M 752 218 L 595 218"
+                      fill="none" stroke="var(--muted-foreground)" stroke-width="2.5" style="stroke-dashoffset: 100; opacity: 0;" />
+
+                <rect x="325" y="375" width="268" height="24" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+                <text id="road-label" x="459" y="392" font-size="13" font-weight="700" fill="var(--foreground)" text-anchor="middle">Unimproved Easement</text>
+              </g>
+
+              <!-- 4" WWA Water Main Animated Draw Layer -->
+              <g id="layer-wwa">
+                <path class="wwa-pipe" pathLength="100" d="M 962 34 L 460 80 L 236 126" fill="none" stroke="var(--link)" stroke-width="3.2" style="stroke-dashoffset: 100; opacity: 0;" />
+                <path class="wwa-pipe" pathLength="100" d="M 460 80 L 460 238 L 642 238" fill="none" stroke="var(--link)" stroke-width="3.2" style="stroke-dashoffset: 100; opacity: 0;" />
+                <path class="wwa-pipe" pathLength="100" d="M 460 182 L 336 214" fill="none" stroke="var(--link)" stroke-width="3.2" style="stroke-dashoffset: 100; opacity: 0;" />
+                <g transform="translate(460, 238)"><circle class="wwa-dot" cx="0" cy="0" r="6" fill="var(--error)" stroke="var(--card)" stroke-width="2" style="opacity: 0; transform: scale(0.3);" /></g>
+                <g transform="translate(336, 214)"><circle class="wwa-dot" cx="0" cy="0" r="4.5" fill="var(--error)" stroke="var(--card)" stroke-width="1.5" style="opacity: 0; transform: scale(0.3);" /></g>
+                <g transform="translate(642, 238)"><circle class="wwa-dot" cx="0" cy="0" r="4.5" fill="var(--error)" stroke="var(--card)" stroke-width="1.5" style="opacity: 0; transform: scale(0.3);" /></g>
+                <g id="wwa-label-group" style="opacity: 0; transition: opacity 420ms ease 550ms;">
+                  <rect x="472" y="246" width="96" height="21" rx="4" fill="var(--card)" stroke="var(--link)" stroke-width="1" />
+                  <text x="520" y="261" font-size="12" font-weight="600" fill="var(--link)" text-anchor="middle">4" WWA Main</text>
+                </g>
+              </g>
+
+              <!-- Compass Rose -->
+              <g transform="translate(944, 540)">
+                <circle cx="0" cy="0" r="22" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+                <polygon points="0,-14 -4.5,0 4.5,0" fill="var(--primary)" />
+                <polygon points="0,14 -4.5,0 4.5,0" fill="var(--muted-foreground)" opacity="0.45" />
+                <text x="0" y="-17" font-size="12" font-weight="700" fill="var(--foreground)" text-anchor="middle" dy="-5">N</text>
+              </g>
+
+              <!-- Persistent Labels, Houses & Wells Layer -->
+              <g id="layer-markers"></g>
+
+              <!-- Toggleable 1970 Original 3-Farm Boundaries Overlay -->
+              <g id="layer-farms" class="farms-layer" style="pointer-events: none;">
+                <!-- 1. A.G. Oliphant Estate (111.81 ac) — Western border follows Illinois Creek; includes 14477 & 14435 -->
+                <polygon points="108,18 336,18 336,98 460,78 584,66 584,172 752,172 752,360 56,358 44,296 68,188 94,88"
+                         fill="none" stroke="var(--chart-4)" stroke-width="4" stroke-dasharray="12 6" />
+                <rect x="64" y="328" width="286" height="26" rx="5" fill="var(--card)" stroke="var(--chart-4)" stroke-width="2" />
+                <text x="207" y="346" font-size="13" font-weight="700" fill="var(--chart-4)" text-anchor="middle">1970 Oliphant / Hair / Odom (111.8 ac)</text>
+
+                <!-- 2. Herbert E. Dorman Trust (120 ac) — L-shaped around north & east sides of 14435 (zero overlap with Oliphant) -->
+                <polygon points="606,72 958,42 958,360 752,360 752,172 606,172"
+                         fill="none" stroke="var(--chart-5)" stroke-width="4" stroke-dasharray="12 6" stroke-dashoffset="9" />
+                <rect x="676" y="328" width="282" height="26" rx="5" fill="var(--card)" stroke="var(--chart-5)" stroke-width="2" />
+                <text x="817" y="346" font-size="13" font-weight="700" fill="var(--chart-5)" text-anchor="middle">1970 Dorman Trust Farm (NE¼ · 120 ac)</text>
+
+                <!-- 3. Joe B. & Patsy Hall Farm (~80 ac) -->
+                <rect x="52" y="370" width="702" height="166" rx="4"
+                      fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="12 6" />
+                <rect x="472" y="502" width="276" height="26" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+                <text x="610" y="520" font-size="13" font-weight="700" fill="var(--primary)" text-anchor="middle">1970 Joe B. Hall Farm (S½ NW¼ · ~80 ac)</text>
+              </g>
+
+              <!-- Ephemeral Animation Effects Layer (pulses, split sweeps, ripples, callouts) -->
+              <g id="layer-fx" style="pointer-events: none;"></g>
+
+              <text x="900" y="576" font-size="12" fill="var(--muted-foreground)" text-anchor="end">Traced from Bk 798-124, Sec 31-16-31 plat map &amp; WWA GIS</text>
+            </svg>
+          </div>
+
+          <div id="map-live-caption" class="live-caption" aria-live="polite">
+            <div class="live-caption-top">
+              <strong id="live-title"></strong>
+              <span id="live-category"></span>
+            </div>
+            <p id="live-desc"></p>
+          </div>
+
+          <details id="legend-details" class="legend-details">
+            <summary>Map Legend</summary>
+            <div class="legend-row">
+              <span class="legend-item"><span class="family-dot" style="background: var(--chart-2);"></span>Hair Family</span>
+              <span class="legend-item"><span class="family-dot" style="background: var(--chart-4);"></span>Odom Family</span>
+              <span class="legend-item"><span class="family-dot" style="background: var(--chart-1);"></span>Moore Family</span>
+              <span class="legend-item"><span class="family-dot" style="background: var(--chart-5);"></span>Dorman / Hall</span>
+              <span class="legend-item"><span class="family-dot" style="background: var(--chart-3);"></span>Other Owners</span>
+              <span class="legend-item"><span class="family-dot" style="background: var(--success);"></span>Storm / Ball / Phillips</span>
+              <span class="legend-item legend-push">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--link)" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>Well
+              </span>
+              <span class="legend-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--foreground)" stroke-width="2.2" aria-hidden="true"><path d="M3 11L12 3l9 8"></path><path d="M5 10v10h14V10"></path></svg>House
+              </span>
+              <span class="legend-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2.5" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"></rect></svg>Mobile Home
+              </span>
+            </div>
+          </details>
+        </div>
+
+        <!-- Parcel Inspector: Bottom-sheet drawer on <1024px (hidden by default so zero overlap!), inline card on >=1024px -->
+        <div id="insp-overlay" class="insp-overlay" role="dialog" aria-modal="false" aria-labelledby="insp-title">
+          <div id="insp-backdrop" class="insp-backdrop"></div>
+          <article class="card insp-card">
+            <div class="insp-header">
+              <div class="insp-title-wrap">
+                <span class="insp-kicker">Selected Parcel:</span>
+                <h3 id="insp-title">14490 Rhapsody Rd</h3>
+                <span id="insp-family-pill" class="insp-pill"></span>
+              </div>
+              <div class="inline-controls">
+                <button type="button" id="btn-close-insp" class="ctrl-btn compact insp-close-btn" aria-label="Close parcel details">✕ Close</button>
+                <button type="button" id="btn-toggle-insp" class="ctrl-btn compact insp-desktop-toggle">Show Parcel Details</button>
+              </div>
+            </div>
+            <div id="insp-body" style="display: none;">
+              <div id="insp-origin-banner" class="insp-banner"></div>
+              <dl id="insp-kv-grid" class="insp-grid"></dl>
+              <div class="insp-chain-wrap">
+                <div>
+                  <span style="color: var(--muted-foreground); font-weight: 600;">Complete Deed Chain:</span>
+                  <p id="insp-chain"></p>
+                </div>
+                <div id="insp-note" class="insp-note"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Scrollable 17-Chapter Full Story Feed -->
+      <div class="right-stage">
+        <div class="card feed-intro">
+          <h2>The Full Story (1970–2026)</h2>
+          <p>Scroll through the years to animate the map — or tap any chapter or parcel tag</p>
+        </div>
+        <div id="story-feed" class="story-feed" aria-label="Chronological story chapters"></div>
+      </div>
+    </section>
+
+    <!-- 4-Card Summary -->
+    <section class="summary-grid">
+      <article class="card summary-card">
+        <div class="summary-top">
+          <span class="summary-pill" style="border-color: var(--chart-4); color: var(--chart-4);">Did Oliphant Own It All?</span>
+          <span class="mono" style="color: var(--muted-foreground);">3 Historic Farms</span>
+        </div>
+        <h3>No — Three 1970 Farms Met Right at Rhapsody Rd</h3>
+        <ul>
+          <li><strong style="color: var(--chart-4);">1. A.G. Oliphant Estate (111.81 ac · East of Illinois Creek):</strong> Became Carl Odom's <strong>34.55-ac wedge</strong> (<strong>14572</strong>, <strong>14550/12401</strong>, &amp; <strong>Davis 25.85 ac</strong>), plus <strong>14509</strong> (Courtney), <strong>14477</strong> (Al &amp; Carolyn Odom Trust), <strong>14584</strong>, <strong>14615</strong>, <strong>14490</strong>, <strong>14482</strong>, <strong>14434</strong>, &amp; <strong>14435</strong>.</li>
+          <li><strong style="color: var(--chart-5);">2. Herbert E. Dorman Trust (120 ac · NE¼):</strong> L-shaped east &amp; north of 14435 — became <strong>14415</strong> (Abshier), <strong>14420</strong> (Pete &amp; Frankie Ball), &amp; <strong>Ball's 8.50-ac pasture</strong> (via Ellen Gregory 1992–2015).</li>
+          <li><strong style="color: var(--primary);">3. Joe B. &amp; Patsy Hall Farm (~80 ac · S½ NW¼):</strong> South of Rhapsody Rd — became <strong>14553</strong> &amp; <strong>Halbert's 37.56-ac pasture</strong> (daughter Helen Melissa Hall Halbert).</li>
+        </ul>
+      </article>
+
+      <article class="card summary-card">
+        <div class="summary-top">
+          <span class="summary-pill" style="border-color: var(--chart-2); color: var(--chart-2);">Verified from Deed Bk 798-124</span>
+          <span class="mono" style="color: var(--muted-foreground);">Carl Odom's Exact Wedge</span>
+        </div>
+        <h3>Carl Odom's 34.55-Acre Wedge (Dec 3, 1970)</h3>
+        <p>Per <strong>Book 798, Page 124</strong> (same day Glen Hair bought from Oliphant on Pg 122), Carl &amp; Maddeline Odom's 34.55 ac sat strictly <strong>between Illinois Creek (NW border) and Bethel Blacktop Rd (SE border)</strong>:</p>
+        <ul>
+          <li>• <strong>14572 (001-12404-000):</strong> Upper-west corner (4.88 ac, 1983 house, Odom Trust).</li>
+          <li>• <strong>14550 (001-12401):</strong> NE corner split to <strong>Virgil R. Odom</strong> (3.58 ac, Jan 11, 1983, Bk 1071-671; +1.241 ac in 1987).</li>
+          <li>• <strong>Davis (001-12404-001):</strong> Large southern wedge (25.85 ac, sold May 2001).</li>
+          <li>• <strong>Across Bethel Blacktop (Tracts A &amp; B):</strong> <strong>14509</strong> (3.49 ac, 1976 well, sold 1985) &amp; <strong>14477</strong> (3.01 ac, 1978 well, still owned by <strong>Albert &amp; Carolyn Odom Trust</strong>!).</li>
+        </ul>
+      </article>
+
+      <article class="card summary-card highlight">
+        <div class="summary-top">
+          <span class="summary-pill" style="border-color: var(--success); color: var(--success);">Storm · Ball · Phillips Compound</span>
+          <span class="mono" style="color: var(--success);">5 of 7 Rhapsody Homes</span>
+        </div>
+        <h3>3-Generation Extended Family Spanning 2 Historic Farms!</h3>
+        <p><strong>Pete &amp; Frankie Ball</strong> bought <strong>14435</strong> (2000), <strong>14434</strong> (2008), and <strong>10 ac of Dorman/Gregory land</strong> (2015, incl. <strong>14420</strong> built 2020). <strong>Kenny &amp; Tina Storm</strong> bought <strong>14490</strong> (2004). <strong>Katie &amp; Lincoln Phillips</strong> bought <strong>14434</strong> (2019), and <strong>Matthew &amp; Sarah Storm</strong> bought <strong>14482</strong> (Apr 2026).</p>
+      </article>
+
+      <article class="card summary-card">
+        <div class="summary-top">
+          <span class="summary-pill" style="border-color: var(--chart-1); color: var(--chart-1);">Moores &amp; Halberts</span>
+          <span class="mono" style="color: var(--muted-foreground);">1974–Present</span>
+        </div>
+        <h3>Moore Builders &amp; Halbert's Return to the Hall Farm</h3>
+        <p>Three generations of <strong>Moores</strong> built 3 homes on Hair's Oliphant land: <strong>Geo. Sr. &amp; Neda</strong> (14434, 1978–79), <strong>Bill Jr. &amp; Berthalene</strong> (14435, 1976–77; 14584, 1993; 14482, 1994), and <strong>Michael &amp; Jennifer</strong> (14482, 1998–2002).</p>
+        <p><strong>Steve &amp; Helen Melissa (Hall) Halbert</strong> lived at <strong>14435</strong> (1996–2000) while receiving <strong>51.80 ac</strong> of her parents' (<strong>Joe &amp; Patsy Hall</strong>) farm south of Rhapsody Rd for $0 in Apr 1999 — building <strong>14553</strong> there in 2009!</p>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>Sources: Deed Bk 798-122 &amp; 798-124, Kemp-Christner 1970–71 Survey, ADH Permit #42, AGS 16N31W logs, USGS Waterwell 2.0, actDataScout &amp; WWA GIS.</span>
+      <span>Unlisted family history page · No passcode · Search-engine blocked (noindex)</span>
+    </footer>
+  </main>
+
+  <script>
+    const FAMILY_COLORS = {
+      hair: 'var(--chart-2)',
+      odom: 'var(--chart-4)',
+      moore: 'var(--chart-1)',
+      legacy: 'var(--chart-5)',
+      other: 'var(--chart-3)',
+      storm: 'var(--success)'
+    };
+
+    const FAMILY_NAMES = {
+      hair: 'Hair Family',
+      odom: 'Odom Family',
+      moore: 'Moore Family',
+      legacy: 'Dorman / Hall',
+      other: 'Other Owner',
+      storm: 'Storm / Ball / Phillips'
+    };
+
+    const CATEGORY_COLORS = {
+      'Origin': 'var(--chart-4)',
+      'First Home': 'var(--chart-2)',
+      'Wells': 'var(--link)',
+      'Moore Era': 'var(--chart-1)',
+      'Splits': 'var(--warning)',
+      'Family Compound': 'var(--success)',
+      'Today': 'var(--primary)'
+    };
+
+    const PARCEL_INFO = {
+      '14572': {
+        address: '14572 Bethel Blacktop Rd',
+        parcel: '001-12404-000',
+        origin: 'YES — A.G. Oliphant Estate (Carl Odom 34.55-ac Wedge)',
+        originColor: 'var(--chart-4)',
+        acres: '4.88 ac (remaining corner of 34.55 ac)',
+        built: '1983 (4,600 sq ft)',
+        well: '1970–71 Kemp-Christner survey shows well & septic',
+        chain: 'Oliphant → Glen & Chris Hair (12/3/1970, Bk 798-122) → Carl & Maddeline Odom (12/3/1970, Bk 798-124, $46.4k) → Maddeline Odom Trust (2014) → Odom Revocable Trust / Mark Kent Odom (2021–22, $144k)',
+        note: 'Upper-west corner of Carl Odom\'s wedge, bounded NW by Illinois Creek, N by Sec 31 line, E by Virgil Odom (12401), and S by the Davis 25.85-ac tract.'
+      },
+      '12401': {
+        address: '14550 Bethel Blacktop Rd (Virgil Odom)',
+        parcel: '001-12401-000',
+        origin: 'YES — A.G. Oliphant Estate (via Carl Odom Wedge)',
+        originColor: 'var(--chart-4)',
+        acres: '3.58 ac split (1983) + 1.241 ac (1987)',
+        built: '1983+ Split from Carl Odom',
+        well: 'Check County Assessor for card details',
+        chain: 'Oliphant → Hair (12/3/1970) → Carl & Maddeline Odom (12/3/1970, Bk 798-124) → Split to Virgil R. Odom (Jan 11, 1983, Bk 1071-671; +1.241 ac per Bk 1224-569, May 1987)',
+        note: 'Sits in the NE corner of Carl Odom\'s 1970 wedge — directly EAST of 14572 and NORTH of Bethel Blacktop Rd across from 14509 Courtney!'
+      },
+      'davis': {
+        address: 'Davis Tract (West of 14584 across CR 62)',
+        parcel: '001-12404-001',
+        origin: 'YES — A.G. Oliphant Estate (via Carl Odom Wedge)',
+        originColor: 'var(--chart-4)',
+        acres: '25.85 ac (Vacant Pasture/Timber)',
+        built: 'Vacant Land ($0 Building)',
+        well: 'None',
+        chain: 'Oliphant → Hair (12/3/1970) → Carl & Maddeline Odom (12/3/1970) → Dwayne & Patsy Davis (5/2/2001, $26k) → Davis Living Trust (5/15/2014)',
+        note: 'Forms the large southern/lower half of Carl Odom\'s 1970 wedge — bounded NW by Illinois Creek and SE by Bethel Blacktop Rd right across from 14584 & 14615.'
+      },
+      '14509': {
+        address: '14509 Bethel Blacktop Rd',
+        parcel: '001-12396-000',
+        origin: 'YES — A.G. Oliphant Estate (via Hair → Odom)',
+        originColor: 'var(--chart-4)',
+        acres: '3.49 ac (Tract A)',
+        built: '1976 MH (removed 1983) / 1983 MH',
+        well: 'Mar 24, 1976 Carl Odom (168 ft · 3 GPM · 6⅝" steel)',
+        chain: 'Oliphant → Glen & Chris Hair (1970) → Carl & Maddeline Odom (9/12/1974, Bk 874-684, $2k) → Carlton Courtney (1985, $10k) → Charles & Carolyn Courtney (1986, $18k) → Dana Leigh Courtney (2017–19)',
+        note: 'Sits directly south of Bethel Blacktop Rd and north of 14584 & 14490 (east line aligns with the 14490/14434 border, west of 14477).'
+      },
+      '14477': {
+        address: '14477 Bethel Blacktop Rd (WC 62)',
+        parcel: '001-12398-000',
+        origin: 'YES — A.G. Oliphant Estate (via Hair → Carl Odom → Al Odom)',
+        originColor: 'var(--chart-4)',
+        acres: '3.01 ac (Tract B)',
+        built: '1981 (Ledger: 7-20-81 New Res; card lists 1974 · 2,336 sq ft)',
+        well: 'Nov 20, 1978 Al Odom (180 ft · 3 GPM · 6⅝" steel)',
+        chain: 'Oliphant → Glen Hair (May 1972 survey) → Carl R. & Maidline Odom (Bk 831-735 / Corr 874-685) → Albert D. & Carolyn S. Odom (9/29/1976, Bk 914-484, $0) → Town & Country Pools (12/29/1998, $0) → Albert & Carolyn Odom Trust (6/10/2022, Bk 2022-19671/19672)',
+        note: 'Still owned by the Odom family 50 years later! Ledger 115182 proves Land-only ($20) 1974–80, New Res appraised Jul 20, 1981, New Barn Jun 24, 1983, and 2nd floor + pool in 1986.'
+      },
+      '14584': {
+        address: '14584 Rhapsody Rd',
+        parcel: '001-12402-000',
+        origin: 'YES — A.G. Oliphant Estate (via Hair)',
+        originColor: 'var(--chart-4)',
+        acres: '7.81 ac (was ~9.81 ac before 2020 split)',
+        built: '1993 (3,339 sq ft)',
+        well: 'No digitized log (WWA meter on east line)',
+        chain: 'Oliphant → Hair (1970) → Bill & Berthalene Moore (10/6/1976, $8k) → Maynard & Amy Anderson (8/11/1995, $195k) → Robert & Ashley Archer (9/16/2020, $455k)',
+        note: 'Maynard & Amy Anderson lived here for 25 years (1995–2020) before splitting 14615 and selling to Archer.'
+      },
+      '14615': {
+        address: '14615 Rhapsody Rd',
+        parcel: '001-12402-001',
+        origin: 'YES — A.G. Oliphant Estate (via Hair → Moore → Anderson)',
+        originColor: 'var(--chart-4)',
+        acres: '1.63 ac (strip south of 14584)',
+        built: 'Vacant Land',
+        well: 'None',
+        chain: 'Split from 14584 (Anderson, Jul 2020) → Justin & Lindsey White (8/28/2020, $59.9k) → White Revocable Trust (1/26/2022)',
+        note: 'Newest parcel on Rhapsody Rd; sits at the Bethel Blacktop / Rhapsody Rd corner.'
+      },
+      '14490': {
+        address: '14490 Rhapsody Rd',
+        parcel: '001-12397-000',
+        origin: 'YES — A.G. Oliphant Estate (Hair Homestead Core)',
+        originColor: 'var(--chart-4)',
+        acres: '4.50 ac (4.37 surveyed)',
+        built: '1972–1973 (FIRST house on Rhapsody Rd · 1,978 sq ft)',
+        well: '~1973 Well House (unlogged, active outdoor)',
+        chain: 'Oliphant → Glen & Chris Hair (1970) → Sims (1991, $55k) → HUD (1996) → Duffy (1997) → Blais (2000, $140k) → Kenny & Tina Storm (6/17/2004, $198k)',
+        note: 'Original ledger: "10-2-72 New Res app DA", old address "Rt 2 Prairie Grove" / "Rt 1 Box 198, Farmington".'
+      },
+      '14482': {
+        address: '14482 Rhapsody Rd',
+        parcel: '001-12397-001',
+        origin: 'YES — A.G. Oliphant Estate (via Hair)',
+        originColor: 'var(--chart-4)',
+        acres: '1.63 ac (330\' × 214.77\')',
+        built: '~1986 Mobile Home / 1994 House (3,352 sq ft)',
+        well: 'Likely 1985 Tully Hair (205 ft · 1 GPM · 6⅝" steel)',
+        chain: 'Oliphant → Hair (1970) → Bill & Berthalene Moore (1991, $3k) → Michael & Jennifer Moore (1998, $0) → Partain (2002, $158k) → Joannes/West (2021, $352k) → Matthew & Sarah Storm (Apr 2026, $665k)',
+        note: '1991 Septic Permit #42 documented Tully Hair\'s ~1986 mobile home, east-side wellhouse, and west-side 1,000-gal septic system.'
+      },
+      '14434': {
+        address: '14434 Rhapsody Rd',
+        parcel: '001-12400-000',
+        origin: 'YES — A.G. Oliphant Estate (via Hair)',
+        originColor: 'var(--chart-4)',
+        acres: '3.01 ac',
+        built: '1978–1979 (Card erroneously says 1966)',
+        well: 'No digitized log',
+        chain: 'Oliphant → Hair (1970) → Geo. W. & Neda Moore Sr. → Lamberth (1981, $80k) → Sitton (1986, $63k) → Durham (1988, $60k) → Walker (1991, $87k) → Braden-Thomas (1997) → Pete & Frankie Ball (2008, $133k) → Katie & Lincoln Phillips (2019, $249k)',
+        note: 'Ledger proves $0 improvement value 1975–78, appraised June 5, 1979. Katie & Lincoln Phillips bought 14434 from Pete & Frankie Ball in June 2019.'
+      },
+      '14435': {
+        address: '14435 Rhapsody Rd',
+        parcel: '001-12399-000',
+        origin: 'YES — A.G. Oliphant Estate (via Hair)',
+        originColor: 'var(--chart-4)',
+        acres: '4.48 ac (Tract E)',
+        built: '1976–1977 (Card lists 1973)',
+        well: 'Oct 4, 1975 Bill Moore (188 ft · 2 GPM · 6⅝" steel)',
+        chain: 'Oliphant → Hair (1970) → Bill & Berthalene Moore (Bk 874-690) → Dunaway (1979, $90k) → Steve & Lissa Halbert (1996, $150k) → Pete & Frankie Ball (8/23/2000, $180k)',
+        note: 'Eastern edge of Oliphant\'s NW¼ tract! First property acquired by the Storm / Ball / Phillips family (2000).'
+      },
+      '14415': {
+        address: '14415 & 14419 Bethel Blacktop Rd',
+        parcel: '001-12392-011',
+        origin: 'NO — Herbert E. Dorman Trust (120 ac · NE¼)',
+        originColor: 'var(--chart-5)',
+        acres: '10.11 ac',
+        built: '2006 (3,360 sq ft) & 2007 (784 sq ft)',
+        well: 'Septic permit on Assessor site',
+        chain: 'Herbert E. Dorman, Jr. Trust → Herbert E. Dorman III (1984) → Ellen Gregory (6/5/1992, $125k, built 2006/07) → Patrick & Tara Abshier (7/9/2015, $340k)',
+        note: 'Part of the historic 120-acre Dorman farm east of Rhapsody Rd — separate from A.G. Oliphant\'s tract.'
+      },
+      '14420': {
+        address: '14420 Rhapsody Rd',
+        parcel: '001-12392-015',
+        origin: 'NO — Herbert E. Dorman Trust (120 ac · NE¼)',
+        originColor: 'var(--chart-5)',
+        acres: '1.50 ac (cutout east of 14435)',
+        built: '2020 (1,683 sq ft)',
+        well: 'Dec 16, 2019 · 440 ft · 5 GPM (Summers)',
+        chain: 'Dorman Trust → Dorman III (1984) → Ellen Gregory (1992) → Pete & Frankie Ball (7/9/2015, 10 ac for $60k) → Split to Phillips (2018, $9k) → Pete & Frankie Ball (7/23/2019)',
+        note: '1.50-ac cutout owned by Pete & Frankie Ball; sits on old Dorman farm land rather than Oliphant land.'
+      },
+      'ball-pasture': {
+        address: 'Ball East Pasture',
+        parcel: '001-12392-001',
+        origin: 'NO — Herbert E. Dorman Trust (120 ac · NE¼)',
+        originColor: 'var(--chart-5)',
+        acres: '8.50 ac (10.00 ac minus 14420 split)',
+        built: 'Pasture / 2018 Pole Shed',
+        well: 'None',
+        chain: 'Dorman Trust → Dorman III (1984) → Ellen Gregory (6/5/1992, $125k, 20.10 ac) → Pete & Frankie Ball (7/9/2015, 10 ac for $60k)',
+        note: 'Southern half of Ellen Gregory\'s 20-acre Dorman parcel; Dormans still own acreage further south along the east line.'
+      },
+      '14553': {
+        address: '14553 Rhapsody Rd',
+        parcel: '001-12406-001',
+        origin: 'NO — Joe B. & Patsy Hall Farm (~80 ac · S½ NW¼)',
+        originColor: 'var(--primary)',
+        acres: '3.75 ac',
+        built: '2009 (1,800 sq ft)',
+        well: 'Well House on Assessor card',
+        chain: 'Joe B. & Patsy Harrison Hall (Bk 797-346) → Daughter Helen Melissa Hall & Steve Halbert (4/21/1999, Bk 99-37371, $0 family deed)',
+        note: 'Only Rhapsody Rd parcel in ADH online septic portal (#22523742, Nov 2018, "RHASODY RD").'
+      },
+      'halbert-pasture': {
+        address: 'Halbert South Pasture',
+        parcel: '001-12408-001',
+        origin: 'NO — Joe B. & Patsy Hall Farm (~80 ac · S½ NW¼)',
+        originColor: 'var(--primary)',
+        acres: '37.56 ac (part of 51.80 ac Hall family deed)',
+        built: 'Vacant Pasture / Timber',
+        well: 'None',
+        chain: 'Joe B. & Patsy Harrison Hall (Bk 797-346) → Daughter Helen Melissa Hall & Steve Halbert (4/21/1999, Bk 99-37371, $0)',
+        note: 'Completely separate from A.G. Oliphant — belonged to Joe B. & Patsy Hall, Steve Halbert\'s in-laws!'
+      }
+    };
+
+    const ALL_IDS = Object.keys(PARCEL_INFO);
+
+    // Helper to build full 16-key split/owner maps cleanly
+    function allFlags(trueIds) {
+      const s = new Set(trueIds);
+      const out = {};
+      ALL_IDS.forEach(id => { out[id] = s.has(id); });
+      return out;
+    }
+
+    const ERAS = [
+      {
+        id: '1970', short: '1970', category: 'Origin',
+        title: 'Three Historic Farms Meet & the Same-Day Oliphant Split',
+        houses: 0, familyHomes: 0, road: 'Unimproved Easement', roadStage: 0, wwa: false,
+        chips: ['3 Farms', 'Hair Buys 111.81 ac', 'Odom Wedge'],
+        focusParcels: ['14572', '14490', '14415', 'halbert-pasture'],
+        splits: allFlags(['14572', '14490']),
+        desc: 'Before Rhapsody Rd was even a county road, three family farms met right at this corner of Section 31. On Oct 29, 1970 (filed Dec 3, 1970), Glen F. & Christina ("Chris") Hair bought the A.G. Oliphant Estate\'s 111.81 acres east of Illinois Creek for ~$73,636 — and that exact same day sold the 34.55-acre wedge between Illinois Creek and Bethel Blacktop Rd to Carl & Maddeline Odom for ~$46,400.',
+        bullets: [
+          'Dec 3, 1970 (Bk 798-122): Oliphant Estate → Glen & Chris Hair, 111.81 ac ($81 revenue stamps ≈ $73,636). Tract 12405 west of Illinois Creek was excluded.',
+          'Dec 3, 1970 (Bk 798-124): Hair → Carl & Maddeline Odom, 34.55-ac wedge ($46.4k) strictly between Illinois Creek (NW) and Bethel Blacktop Rd (SE).',
+          'East border: Herbert E. Dorman, Jr. Trust held 120 ac (L-shaped around future 14435). South border: Joe B. & Patsy Hall held ~80 ac (Bk 797-346).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'hair', '14477': 'hair', '14584': 'hair', '14615': 'hair', '14490': 'hair', '14482': 'hair', '14434': 'hair', '14435': 'hair', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', 'davis': '34.55-ac Wedge', '14490': 'Glen & Chris Hair', '14415': 'Dorman Trust (120 ac)', 'halbert-pasture': 'Joe B. Hall Farm (~80 ac)' },
+        built: {}, wells: []
+      },
+      {
+        id: '1972-73', short: '1972–73', category: 'First Home',
+        title: 'First House on Rhapsody Rd: Glen Hair Builds 14490',
+        houses: 1, familyHomes: 0, road: 'Rt 2 Prairie Grove', roadStage: 1, wwa: false,
+        chips: ['1st Home (14490)', 'Unlogged ~1973 Well', 'May 1972 Survey'],
+        focusParcels: ['14490', '14509', '14477'],
+        splits: allFlags(['14572', '14490']),
+        desc: 'Glen & Chris Hair hired a surveyor in May 1972 to draw Tracts A & B along Bethel Blacktop Rd (future 14509 & 14477), then began building their own homestead at 14490 — officially the very first house on what would become Rhapsody Rd. Built before Arkansas\'s 1977 septic law, it used an on-site septic and an unlogged domestic well that still waters the yard today.',
+        bullets: [
+          'May 1972: Survey plat drawn "For: Glenn Hair" laying out Tracts A (14509) & B (14477) south of Bethel Blacktop Rd.',
+          'Oct 2, 1972: Assessor ledger logs "10-2-72 New Res app DA" — 1,978 sq ft split-level completed in 1973 under mailing address "Rt 2 Prairie Grove".',
+          '~1973 Well: Installed with wellhouse just after Arkansas\'s 1969 well-reporting law; no scan survives in AGS 16N31W or USGS Waterwell 2.0.'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'hair', '14477': 'hair', '14584': 'hair', '14615': 'hair', '14490': 'hair', '14482': 'hair', '14434': 'hair', '14435': 'hair', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', 'davis': 'Odom Wedge', '14490': 'Hair (1st House!)', '14415': 'Dorman Trust', 'halbert-pasture': 'Joe B. Hall Farm' },
+        built: { '14490': 'house' },
+        wells: [{ id: '14490', text: '~1973' }]
+      },
+      {
+        id: '1974-75', short: '1974–75', category: 'Wells',
+        title: 'Odoms Take Tracts A & B · Bill Moore Drills 14435 Well',
+        houses: 1, familyHomes: 0, road: 'Rt 1 Farmington (Gravel)', roadStage: 1, wwa: false,
+        chips: ['Tracts A & B Split', 'Bill Moore Arrives', '1975 Well (188 ft)'],
+        focusParcels: ['14509', '14477', '14435'],
+        splits: allFlags(['14572', '14490', '14509', '14477', '14435']),
+        desc: 'In September 1974 the Hairs began carving off frontage parcels to neighbors who would shape the road for decades. Carl & Maddeline Odom expanded directly across Bethel Blacktop Rd by buying Tracts A & B (14509 & 14477), while builder George William "Bill" Moore Jr. bought Tract E (14435) on the eastern edge and brought in Schell / McConaughy to drill Section 31\'s earliest digitized well.',
+        bullets: [
+          'Sep 12, 1974 (Bk 874-684): Hair → Carl & Maddeline Odom, 14509 (Tract A, 3.49 ac, $2,000).',
+          '1974 (Bk 831-735 / Corr 874-685): Carl & Maidline Odom also take 14477 (Tract B, 3.01 ac — Land value $20).',
+          'Oct 4, 1975 (Bk 874-690): Bill Moore buys 14435 (4.48 ac) and drills 188 ft · 2 GPM well into Boone & Blue Flint limestone (6⅝" steel to 42 ft).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'odom', '14477': 'odom', '14584': 'hair', '14615': 'hair', '14490': 'hair', '14482': 'hair', '14434': 'hair', '14435': 'moore', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', 'davis': 'Odom Wedge', '14509': 'Odom (1974)', '14477': 'Carl Odom', '14490': 'Hair', '14435': 'Bill Moore', '14415': 'Dorman Trust', 'halbert-pasture': 'Joe B. Hall' },
+        built: { '14490': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }]
+      },
+      {
+        id: '1976-77', short: '1976–77', category: 'Wells',
+        title: 'Carl Odom 1976 Well · Al & Carolyn Odom Get 14477 · 14435 Built',
+        houses: 2, familyHomes: 0, road: 'Rt 1 Farmington (Gravel)', roadStage: 1, wwa: false,
+        chips: ['1976 Well (168 ft)', 'Al Odom (14477)', '14435 Built'],
+        focusParcels: ['14509', '14477', '14435', '14584'],
+        splits: allFlags(['14572', '14490', '14509', '14477', '14435', '14584']),
+        desc: '1976 was a milestone year along both roads. Carl Odom drilled the 14509 well and placed a mobile home there, then transferred 14477 (Tract B) to Albert D. ("Al") & Carolyn S. Odom — beginning a 50-year stewardship that continues today. Meanwhile, Bill & Berthalene Moore finished the house at 14435 and bought the neighboring 14584 acreage.',
+        bullets: [
+          'Mar 24, 1976: Carl Odom drills 14509 well (168 ft · 3 GPM, Schell / McConaughy, scan 100915_00760.tif) and sets a 1976 mobile home.',
+          'Sep 29, 1976 (Bk 914-484, $0): Carl & Maidline Odom transfer 14477 (3.01 ac, Tract B) to Albert D. & Carolyn S. Odom.',
+          'Oct 6, 1976: Bill & Berthalene Moore buy ~9.81 ac at 14584 ($8,000) and complete the 14435 house (ledger proves 1976–77, though card lists 1973).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'odom', '14477': 'odom', '14584': 'moore', '14615': 'moore', '14490': 'hair', '14482': 'hair', '14434': 'hair', '14435': 'moore', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', 'davis': 'Odom Wedge', '14509': 'Odom (1976 MH)', '14477': 'Al Odom (1976)', '14490': 'Hair', '14435': 'Bill Moore', '14584': 'Bill Moore (land)', '14415': 'Dorman Trust', 'halbert-pasture': 'Joe B. Hall' },
+        built: { '14490': 'house', '14435': 'house', '14509': 'mobile' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }]
+      },
+      {
+        id: '1978-79', short: '1978–79', category: 'Moore Era',
+        title: 'Al Odom Drills 14477 Well · Geo. Moore Sr. Builds 14434',
+        houses: 3, familyHomes: 0, road: 'Private Gravel Easement', roadStage: 1, wwa: false,
+        chips: ['1978 Well (180 ft)', '14434 Built (1979)', '14435 Sold ($90k)'],
+        focusParcels: ['14477', '14434', '14435'],
+        splits: allFlags(['14572', '14490', '14509', '14477', '14435', '14584', '14434']),
+        desc: 'Al Odom punched the 14477 well two years before breaking ground on the house, matching the pattern of early homesteaders securing water first. Next door on Rhapsody Rd, Bill Moore\'s parents — George W. Sr. & Neda Moore — built 14434 (proving the Assessor card\'s "1966" date wrong!), right as Bill & Berthalene sold their first home at 14435.',
+        bullets: [
+          'Nov 20, 1978: Al Odom drills 14477 well (180 ft · 3 GPM / 180 GPH, Boone/Blue Flint from 120 ft, scan 100915_00689.tif). Parcel stayed vacant land until 1981.',
+          'Jun 5, 1979: Assessor ledger proves 14434 had $0 improvement value in 1975–78 and was newly appraised on Jun 5, 1979 for George W. & Neda Moore Sr.',
+          'Jun 8, 1979: Bill & Berthalene Moore sell 14435 to Don & Betty Dunaway for $90,000.'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'odom', '14477': 'odom', '14584': 'moore', '14615': 'moore', '14490': 'hair', '14482': 'hair', '14434': 'moore', '14435': 'other', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', 'davis': 'Odom Wedge', '14509': 'Odom', '14477': 'Al Odom', '14490': 'Hair', '14434': 'Geo. Sr. (1979)', '14435': 'Dunaway ($90k)', '14584': 'Bill Moore', '14415': 'Dorman Trust', 'halbert-pasture': 'Joe B. Hall' },
+        built: { '14490': 'house', '14435': 'house', '14434': 'house', '14509': 'mobile' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }]
+      },
+      {
+        id: '1981-84', short: '1981–84', category: 'Splits',
+        title: 'Al Builds 14477 · Carl Splits Virgil Odom · Dorman III',
+        houses: 3, familyHomes: 0, road: 'Rt 1 Box 198, Farmington', roadStage: 1, wwa: false,
+        chips: ['14477 Built (1981)', '14572 Built (1983)', 'Virgil Split (12401)'],
+        focusParcels: ['14477', '14572', '12401', '14434', '14415'],
+        splits: allFlags(['14572', '12401', '14490', '14509', '14477', '14435', '14584', '14434']),
+        desc: 'The Odom family built out both sides of Bethel Blacktop Rd in the early 1980s. Al & Carolyn erected their stone/masonry home at 14477 in 1981 (adding a barn in 1983), while Carl split the NE corner of his 34.55-ac wedge to Virgil R. Odom and built the large 4,600 sq ft home at 14572 overlooking Illinois Creek.',
+        bullets: [
+          'Jul 20, 1981 (Ledger 115182): "7-20-81 New Res app by mm" at 14477 — proves 1981 build (card lists 1974). New barn appraised Jun 24, 1983.',
+          '1981: George W. & Neda Moore Sr. sell 14434 to Lamberth ($80,000).',
+          'Jan 11, 1983 (Bk 1071-671): Carl splits 3.58 ac (12401 / 14550) to Virgil R. Odom (+1.241 ac May 1987, Bk 1224-569) and builds 14572 (4,600 sq ft).',
+          'Mar 1984: Herbert E. Dorman, Jr. Trust conveys 20 ac on the east side to Herbert E. Dorman III.'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'odom', '14477': 'odom', '14584': 'moore', '14615': 'moore', '14490': 'hair', '14482': 'hair', '14434': 'other', '14435': 'other', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom (1983)', '12401': 'Virgil (1983)', 'davis': 'Odom Wedge', '14509': 'Odom', '14477': 'Al Odom (1981)', '14490': 'Hair', '14434': 'Lamberth', '14435': 'Dunaway', '14584': 'Bill Moore', '14415': 'Dorman III', 'halbert-pasture': 'Joe B. Hall' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }]
+      },
+      {
+        id: '1985-88', short: '1985–88', category: 'Wells',
+        title: 'Tully Hair Drills 14482 Well & Sets ~1986 Mobile Home',
+        houses: 3, familyHomes: 0, road: 'Rt 1 Box 198, Farmington', roadStage: 1, wwa: false,
+        chips: ['1985 Well (205 ft)', '~1986 MH (14482)', 'Courtney (14509)'],
+        focusParcels: ['14482', '14509', '14477', '14434'],
+        splits: allFlags(['14572', '12401', '14490', '14509', '14477', '14435', '14584', '14434']),
+        desc: 'Glen & Chris Hair\'s son, Tully Hair, settled on the southern pocket of his parents\' 14490 homestead — drilling a 205-ft steel-cased well in June 1985 and placing a 14\'×74\' 3-bedroom mobile home with an east-side wellhouse and unpermitted west-side septic. Across the road, the Courtney family began their 40-year run at 14509.',
+        bullets: [
+          'Jun 28, 1985: Tully Hair drills 205 ft · 1 GPM (60 GPH) well, 6⅝" steel casing to 45 ft, Boone limestone at 150 ft (Schell / McConaughy, scan 100915_00690.tif).',
+          '~1986: 14\'×74\' mobile home, 5.5\'×5.5\' wellhouse, and 1,000-gal tank + five 60\' lateral lines installed without a state permit on future 14482.',
+          '1985–86: Carlton Courtney buys 14509 ($10k, replaces 1976 MH with 1983 MH), then Charles & Carolyn Courtney ($18k). Al Odom adds 2nd floor + pool at 14477 (1986).',
+          '14434 turnover: Lamberth → Sitton (1986, $63k) → Durham (1988, $60k).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'other', '14477': 'odom', '14584': 'moore', '14615': 'moore', '14490': 'hair', '14482': 'hair', '14434': 'other', '14435': 'other', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', '12401': 'Virgil Odom', 'davis': 'Odom Wedge', '14509': 'Courtney (1985)', '14477': 'Al Odom', '14490': 'Hair', '14482': 'Tully Hair', '14434': 'Sitton→Durham', '14435': 'Dunaway', '14584': 'Bill Moore', '14415': 'Dorman III', 'halbert-pasture': 'Joe B. Hall' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14482': 'mobile' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }]
+      },
+      {
+        id: '1991', short: '1991', category: 'Splits',
+        title: 'The 14490 / 14482 Split & ADH Septic Permit #42',
+        houses: 3, familyHomes: 0, road: 'Rhapsody Rd (WC 3631)', roadStage: 2, wwa: false,
+        chips: ['14482 Split', 'Septic Permit #42', 'Hair Exits'],
+        focusParcels: ['14482', '14490', '14434'],
+        splits: allFlags(['14572', '12401', '14490', '14482', '14509', '14477', '14435', '14584', '14434']),
+        desc: 'After 21 years as the founding homesteaders of Rhapsody Rd, Glen & Chris Hair prepared to sell both halves of their core parcel in late August 1991. The lot split brought the unpermitted ~1986 mobile home septic to light, triggering ADH Septic Permit #42 and formally recording the 30-ft driveway easement still shared by 14490 and 14482 today.',
+        bullets: [
+          'Aug 27–28, 1991: Sanitarian Randall E. Wiggins issues ADH Septic Permit #42 for the existing 3BR system (Soil PsC2, five 60\' laterals); James C. Combs RLS 1093 surveys 1.63 ac (330\' × 214.77\').',
+          'Aug 29, 1991 (Bk 1430-425): Hair → James & Terri Sims, 14490 (4.50 ac, $55,000).',
+          'Sep 3, 1991 (Bk 1430-567): Hair → Bill & Berthalene Moore, 14482 (1.63 ac, $3,000) with 30\' east driveway & CR 62 road easements.',
+          '1991: Bruce Walker et al. buy 14434 from Durham ($87,000).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'other', '14477': 'odom', '14584': 'moore', '14615': 'moore', '14490': 'other', '14482': 'moore', '14434': 'other', '14435': 'other', '14415': 'legacy', '14420': 'legacy', 'ball-pasture': 'legacy', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', '12401': 'Virgil Odom', 'davis': 'Odom Wedge', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'Sims (1991)', '14482': 'Bill Moore (1991)', '14434': 'Walker ($87k)', '14435': 'Dunaway', '14584': 'Bill Moore', '14415': 'Dorman III', 'halbert-pasture': 'Joe B. Hall' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14482': 'mobile' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }]
+      },
+      {
+        id: '1992-95', short: '1992–95', category: 'Moore Era',
+        title: 'Dorman Sells East Side · Bill Moore Builds 14584 & 14482',
+        houses: 5, familyHomes: 0, road: 'Rhapsody Rd (WC 3631)', roadStage: 2, wwa: false,
+        chips: ['14584 Built (1993)', '14482 Built (1994)', 'Gregory Buys East'],
+        focusParcels: ['14584', '14482', '14415'],
+        splits: allFlags(['14572', '12401', '14490', '14482', '14509', '14477', '14435', '14584', '14434', '14415']),
+        desc: 'Bill & Berthalene Moore shaped the west side of Rhapsody Rd in back-to-back years — building the large 3,339 sq ft home at 14584 in 1993, then hauling away Tully Hair\'s mobile home in 1994 to build the 3,352 sq ft house at 14482. On the old Dorman farm, Ellen Gregory bought 20.1 acres east of Rhapsody Rd.',
+        bullets: [
+          'Jun 5, 1992: Herbert Dorman III → Ellen Gregory, 20.10 ac ($125,000) covering future 14415, 14420, and Ball\'s 8.50-ac east pasture.',
+          '1993: Bill & Berthalene Moore construct 14584 (3,339 sq ft).',
+          'Jan 25, 1994 (Assessor Ledger): "m.H removed - new dwg added for 1994" — Bill & Berthalene Moore build 14482 (3,352 sq ft, 3 full baths, 783 sq ft garage).',
+          'Aug 11, 1995: Moore → Maynard & Amy Anderson, 14584 ($195,000). The Andersons would live here for 25 years!'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'other', '14482': 'moore', '14434': 'other', '14435': 'other', '14415': 'other', '14420': 'other', 'ball-pasture': 'other', '14553': 'legacy', 'halbert-pasture': 'legacy' },
+        labels: { '14572': 'Carl Odom', '12401': 'Virgil Odom', 'davis': 'Odom Wedge', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'Sims', '14482': 'Bill Moore (1994)', '14434': 'Walker', '14435': 'Dunaway', '14584': 'Anderson (1995)', '14415': 'Ellen Gregory (1992)', 'halbert-pasture': 'Joe B. Hall' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14584': 'house', '14482': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }]
+      },
+      {
+        id: '1996-99', short: '1996–99', category: 'Splits',
+        title: 'Halberts Arrive & Inherit 51.80 ac of the Hall Farm',
+        houses: 5, familyHomes: 0, road: 'Rhapsody Rd (WC 3631)', roadStage: 2, wwa: false,
+        chips: ['Halbert (14435)', '51.8 ac Hall Deed', 'Michael Moore'],
+        focusParcels: ['14435', '14553', 'halbert-pasture', '14482'],
+        splits: allFlags(['14572', '12401', '14490', '14482', '14509', '14477', '14435', '14584', '14434', '14415', '14553', 'halbert-pasture']),
+        desc: 'Steve & Helen Melissa (Hall) Halbert moved right onto Rhapsody Rd by buying 14435 in 1996 — then three years later received 51.80 acres directly across the road from her parents, Joe B. & Patsy Hall, for $0. Meanwhile, 14482 passed to the third generation of Moores, and 14490 cycled through HUD foreclosure.',
+        bullets: [
+          '1996: Steve & Helen Melissa (Hall) Halbert buy 14435 from Dunaway ($150,000).',
+          '1996–97: 14490 cycles Sims → HUD foreclosure → Duffy. 14434 transfers Walker → Braden-Thomas (1997).',
+          '1998 (Bk 98-9135, $0): Bill & Berthalene Moore transfer 14482 to son Michael G. & Jennifer Moore. Dec 29, 1998: 14477 $0 deed to Town & Country Pools.',
+          'Apr 21, 1999 (Bk 99-37371, $0): Joe B. & Patsy Hall deed 51.80 ac south of Rhapsody Rd (future 14553 & 37.56-ac pasture) to Halberts.'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'odom', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'other', '14482': 'moore', '14434': 'other', '14435': 'other', '14415': 'other', '14420': 'other', 'ball-pasture': 'other', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Carl Odom', '12401': 'Virgil Odom', 'davis': 'Odom Wedge', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'HUD→Duffy', '14482': 'Michael Moore', '14434': 'Braden-Thomas', '14435': 'Halbert (1996)', '14584': 'Anderson', '14415': 'Ellen Gregory', '14553': 'Halbert (1999)', 'halbert-pasture': 'Halbert (ex-Hall)' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14584': 'house', '14482': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }]
+      },
+      {
+        id: '2000-02', short: '2000–02', category: 'Family Compound',
+        title: 'Pete & Frankie Ball Start the Family Compound at 14435',
+        houses: 5, familyHomes: 1, road: 'Rhapsody Rd (WC 3631)', roadStage: 2, wwa: false,
+        chips: ['Family Home #1', 'Davis Buys 25.85 ac', 'Partain (14482)'],
+        focusParcels: ['14435', 'davis', '14490', '14482'],
+        splits: allFlags(['14572', '12401', 'davis', '14490', '14482', '14509', '14477', '14435', '14584', '14434', '14415', '14553', 'halbert-pasture']),
+        desc: 'The extended Storm/Ball/Phillips story on Rhapsody Rd began in August 2000 when Pete & Frankie Ball bought 14435 from the Halberts. That same stretch saw Carl Odom sell off the large 25.85-ac southern wedge to Davis, and the Partains begin their 19-year ownership of 14482.',
+        bullets: [
+          'Aug 23, 2000: Pete & Frankie Ball buy 14435 from Halbert ($180,000) — Family Compound Home #1!',
+          '2000 (Bk 2000-23601): Leo Dee & Brenda Joyce Blais buy 14490 ($140,000, resurveyed at 4.37 ac).',
+          'May 2, 2001: Dwayne & Patsy Davis buy the 25.85-ac southern wedge across Bethel Blacktop Rd from Carl Odom ($26,000).',
+          '2002 (Bk 2002-149287): Michael & Jennifer Moore sell 14482 to Joe & Dana Partain ($158,000).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'other', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'other', '14482': 'other', '14434': 'other', '14435': 'storm', '14415': 'other', '14420': 'other', 'ball-pasture': 'other', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Carl Odom', '12401': 'Virgil Odom', 'davis': 'Davis (2001)', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'Blais (2000)', '14482': 'Partain (2002)', '14434': 'Braden-Thomas', '14435': 'Pete Ball (2000)', '14584': 'Anderson', '14415': 'Ellen Gregory', '14553': 'Halbert', 'halbert-pasture': 'Halbert Pasture' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14584': 'house', '14482': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }]
+      },
+      {
+        id: '2004-09', short: '2004–09', category: 'Family Compound',
+        title: 'Kenny & Tina Buy 14490 · 4" WWA Main · Family Grows to 3 Homes',
+        houses: 6, familyHomes: 3, road: 'Rhapsody Rd (WC 3631)', roadStage: 3, wwa: true,
+        chips: ['Kenny & Tina (14490)', '4" WWA Main', 'Pete Buys 14434'],
+        focusParcels: ['14490', '14434', '14415', '14553'],
+        splits: allFlags(['14572', '12401', 'davis', '14490', '14482', '14509', '14477', '14435', '14584', '14434', '14415', '14553', 'halbert-pasture']),
+        desc: 'Kenny & Tina Storm bought 14490 in June 2004 — bringing public water access right along their east property line via Washington Water Authority\'s 4" main. By 2008 Pete & Frankie added 14434 next door, while Ellen Gregory and the Halberts built their homes on the east and south sides.',
+        bullets: [
+          'Jun 17, 2004 (Bk 2004-24353): Blais → Kenny & Tina Storm, 14490 ($198,000) — Family Compound Home #2! 4" WWA main active to Rhapsody Rd hydrant.',
+          '2006–07: Ellen Gregory builds 14415 (3,360 sq ft) & 14419 (784 sq ft) on the old Dorman land.',
+          '2008: Pete & Frankie Ball buy 14434 ($133,000) — Family Compound Home #3!',
+          '2009: Steve & Helen Melissa Halbert build 14553 (1,800 sq ft) on her family\'s Hall farm land.'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'other', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'storm', '14482': 'other', '14434': 'storm', '14435': 'storm', '14415': 'other', '14420': 'other', 'ball-pasture': 'other', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Carl Odom', '12401': 'Virgil Odom', 'davis': 'Davis', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'Kenny & Tina (2004)', '14482': 'Partain', '14434': 'Pete Ball (2008)', '14435': 'Pete Ball', '14584': 'Anderson', '14415': 'Gregory (2006)', '14553': 'Halbert (2009)', 'halbert-pasture': 'Halbert Pasture' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14584': 'house', '14482': 'house', '14553': 'house', '14415': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }]
+      },
+      {
+        id: '2014-15', short: '2014–15', category: 'Family Compound',
+        title: 'Dorman Land Split: Abshier & Ball Cross Onto the East Farm',
+        houses: 6, familyHomes: 3, road: 'Rhapsody Rd (WC 3631)', roadStage: 3, wwa: true,
+        chips: ['Abshier (14415)', 'Ball +10 ac East', '2014 Trusts'],
+        focusParcels: ['14415', 'ball-pasture', '14572', 'davis'],
+        splits: allFlags(['14572', '12401', 'davis', '14490', '14482', '14509', '14477', '14435', '14584', '14434', '14415', 'ball-pasture', '14553', 'halbert-pasture']),
+        desc: 'Two key trust filings in 2014 were followed by a major boundary shift in July 2015. Ellen Gregory divided her 20.1-acre slice of the old Dorman farm right down the middle: Patrick & Tara Abshier bought the north houses (14415/14419), while Pete & Frankie Ball bought the southern 10 acres east of 14435.',
+        bullets: [
+          'May 2014: Maddeline Odom Trust formed for 14572; Davis Living Trust recorded for the 25.85-ac wedge (May 15, 2014).',
+          'Jul 9, 2015: Ellen Gregory → Patrick & Tara Abshier, 14415 & 14419 (10.11 ac, $340,000).',
+          'Jul 9, 2015: Ellen Gregory → Pete & Frankie Ball, 10.00 ac east of 14435 ($60,000) — extending the family compound onto the historic Dorman farm!'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'other', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'storm', '14482': 'other', '14434': 'storm', '14435': 'storm', '14415': 'other', '14420': 'storm', 'ball-pasture': 'storm', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Odom Trust', '12401': 'Virgil Odom', 'davis': 'Davis Trust', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'Kenny & Tina', '14482': 'Partain', '14434': 'Pete Ball', '14435': 'Pete Ball', 'ball-pasture': 'Ball +10 ac (2015)', '14415': 'Abshier (2015)', '14584': 'Anderson', '14553': 'Halbert', 'halbert-pasture': 'Halbert Pasture' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14584': 'house', '14482': 'house', '14553': 'house', '14415': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }]
+      },
+      {
+        id: '2017-19', short: '2017–19', category: 'Wells',
+        title: 'Katie & Lincoln Phillips Buy 14434 · 14420 Cutout & Deep 440-ft Well',
+        houses: 6, familyHomes: 3, road: 'Rhapsody Rd (WC 3631)', roadStage: 3, wwa: true,
+        chips: ['Katie Phillips (14434)', '14420 Cutout', '440-ft Well (5 GPM)'],
+        focusParcels: ['14434', '14420', 'ball-pasture'],
+        splits: allFlags(['14572', '12401', 'davis', '14490', '14482', '14509', '14477', '14435', '14584', '14434', '14415', '14420', 'ball-pasture', '14553', 'halbert-pasture']),
+        desc: 'The next generation began putting down roots on Rhapsody Rd. Pete Ball built a pole shed and carved a 1.50-acre home site (14420) out of his new Dorman pasture, sold 14434 to Katie & Lincoln Phillips, and brought in Summers Well Drilling to hit a deep 440-ft limestone aquifer — proving deep wells out-flow the old 1970s–80s ~200-ft wells.',
+        bullets: [
+          '2017–19: Dana Leigh Courtney inherits/takes 14509. Nov 2018: Halbert logs ADH septic permit #22523742 (misspelled "RHASODY RD").',
+          '2018–19: Pete builds pole shed on remaining 8.50 ac; 1.50-ac 14420 cutout split to Phillips ($9k, 2018) and returned to Pete & Frankie (Jul 23, 2019).',
+          'Jun 2019: Katie & Lincoln Phillips buy 14434 ($249,000).',
+          'Dec 16, 2019: Summers Well Drilling drills 14420 deep well — 440 ft · 5 GPM · 70 ft static level (water zone at 410 ft, USGS 941842360137).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'other', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'storm', '14482': 'other', '14434': 'storm', '14435': 'storm', '14415': 'other', '14420': 'storm', 'ball-pasture': 'storm', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Odom Trust', '12401': '14550', 'davis': 'Davis Trust', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'Kenny & Tina', '14482': 'Partain', '14434': 'Katie Phillips', '14435': 'Pete Ball', '14420': '14420 Site', 'ball-pasture': 'Ball (8.5 ac)', '14415': 'Abshier', '14584': 'Anderson', '14553': 'Halbert', 'halbert-pasture': 'Halbert Pasture' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14584': 'house', '14482': 'house', '14553': 'house', '14415': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }, { id: '14420', text: '2019' }]
+      },
+      {
+        id: '2020', short: '2020', category: 'Family Compound',
+        title: 'Pete & Frankie Ball Build 14420 · 14615 Split · Archer Buys 14584',
+        houses: 7, familyHomes: 4, road: 'Rhapsody Rd (WC 3631)', roadStage: 3, wwa: true,
+        chips: ['14420 Built (Ball)', '14615 Split', 'Archer (14584)'],
+        focusParcels: ['14420', '14615', '14584'],
+        splits: allFlags(['14572', '12401', 'davis', '14490', '14482', '14509', '14477', '14435', '14584', '14615', '14434', '14415', '14420', 'ball-pasture', '14553', 'halbert-pasture']),
+        desc: '2020 brought three major changes in one summer: Pete & Frankie Ball completed the new house at 14420, bringing the Storm / Ball / Phillips compound to four homes! Across the west edge, after 25 years, Maynard & Amy Anderson split off the corner strip (14615) and sold 14584 to Robert & Ashley Archer.',
+        bullets: [
+          '2020: Pete & Frankie Ball complete the 1,683 sq ft home at 14420 — Family Compound Home #4!',
+          'Jul–Aug 2020: Anderson splits 1.63-ac strip at 14615 (newest parcel on Rhapsody Rd) and sells to Justin & Lindsey White (Aug 28, 2020, $59,900).',
+          'Sep 16, 2020: Maynard & Amy Anderson sell 14584 (7.81 ac remaining) to Robert & Ashley Archer ($455,000).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'other', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'storm', '14482': 'other', '14434': 'storm', '14435': 'storm', '14415': 'other', '14420': 'storm', 'ball-pasture': 'storm', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Odom Trust', '12401': '14550', 'davis': 'Davis Trust', '14509': 'Courtney', '14477': 'Al Odom', '14490': 'Kenny & Tina', '14482': 'Partain', '14434': 'Katie Phillips', '14435': 'Pete Ball', '14420': 'Pete & Frankie', 'ball-pasture': 'Ball Pasture', '14415': 'Abshier', '14584': 'Archer (2020)', '14615': 'White (2020)', '14553': 'Halbert', 'halbert-pasture': 'Halbert Pasture' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14420': 'house', '14584': 'house', '14482': 'house', '14553': 'house', '14415': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }, { id: '14420', text: '2019' }]
+      },
+      {
+        id: '2021-22', short: '2021–22', category: 'Splits',
+        title: 'Joannes/West Buy 14482 · Both Odom Homes Placed in Trusts',
+        houses: 7, familyHomes: 4, road: 'Rhapsody Rd (WC 3631)', roadStage: 3, wwa: true,
+        chips: ['Joannes/West (14482)', 'Odom Trusts', 'White Trust'],
+        focusParcels: ['14482', '14572', '14477', '14615'],
+        splits: allFlags(['14572', '12401', 'davis', '14490', '14482', '14509', '14477', '14435', '14584', '14615', '14434', '14415', '14420', 'ball-pasture', '14553', 'halbert-pasture']),
+        desc: 'After 19 years at 14482, Joe & Dana Partain sold to Alex Joannes & Hannah West in January 2021. Across Bethel Blacktop Rd, both longtime Odom homesteads — Carl\'s 14572 and Al & Carolyn\'s 14477 — were placed into family revocable trusts, cementing more than half a century of Odom roots.',
+        bullets: [
+          'Jan 2021 (Bk 2021-1977): Partain → Alex Joannes & Hannah West, 14482 ($352,000).',
+          '2021–22: 14572 transfers to Odom Revocable Trust / Mark Kent Odom ($144,000).',
+          'Jan 26, 2022: Justin & Lindsey White move 14615 into White Revocable Trust.',
+          'Jun 10, 2022 (Bk 2022-19671 & 19672): 14477 formally deeded to Albert & Carolyn Odom Revocable Living Trust.'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'other', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'storm', '14482': 'other', '14434': 'storm', '14435': 'storm', '14415': 'other', '14420': 'storm', 'ball-pasture': 'storm', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Odom Trust', '12401': '14550', 'davis': 'Davis Trust', '14509': 'Courtney', '14477': 'Odom Trust', '14490': 'Kenny & Tina', '14482': 'Joannes/West', '14434': 'Katie Phillips', '14435': 'Pete Ball', '14420': 'Pete & Frankie', 'ball-pasture': 'Ball Pasture', '14415': 'Abshier', '14584': 'Archer', '14615': 'White Trust', '14553': 'Halbert', 'halbert-pasture': 'Halbert Pasture' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14420': 'house', '14584': 'house', '14482': 'house', '14553': 'house', '14415': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }, { id: '14420', text: '2019' }]
+      },
+      {
+        id: '2026', short: '2026', category: 'Today',
+        title: 'Today: Matthew & Sarah Unite 5 of 7 Rhapsody Rd Homes!',
+        houses: 7, familyHomes: 5, road: 'Rhapsody Rd (WC 3631)', roadStage: 3, wwa: true,
+        chips: ['Matthew & Sarah!', '5 of 7 Homes', '6.13 ac Combined'],
+        focusParcels: ['14482', '14490', '14434', '14435', '14420'],
+        splits: allFlags(['14572', '12401', 'davis', '14490', '14482', '14509', '14477', '14435', '14584', '14615', '14434', '14415', '14420', 'ball-pasture', '14553', 'halbert-pasture']),
+        desc: 'On April 30, 2026, Matthew & Sarah Storm bought 14482 right beside Kenny & Tina Storm at 14490 — reuniting the two halves of Glen & Chris Hair\'s 1991 split! Together with Pete & Frankie Ball (14435, 14420 & 8.50-ac pasture) and Katie & Lincoln Phillips (14434), three generations now own 5 of the 7 homes on Rhapsody Rd spanning both the Oliphant and Dorman farms.',
+        bullets: [
+          'Apr 30, 2026 (Bk 2026-12711): Joannes & West → Matthew & Sarah Storm, 14482 ($665,000). Combined adjacent Storm land: 1.63 + 4.50 = 6.13 ac.',
+          'Both 14572 (Carl Odom Trust) and 14477 (Al & Carolyn Odom Revocable Living Trust) remain in the Odom family 50+ years later.',
+          'All 4 original 1975–85 Section 31 well logs are matched to their parcels: 14435 (1975), 14509 (1976), 14477 (1978), and 14482 (1985) — plus 14420 (2019).'
+        ],
+        owners: { '14572': 'odom', '12401': 'odom', 'davis': 'other', '14509': 'other', '14477': 'odom', '14584': 'other', '14615': 'other', '14490': 'storm', '14482': 'storm', '14434': 'storm', '14435': 'storm', '14415': 'other', '14420': 'storm', 'ball-pasture': 'storm', '14553': 'other', 'halbert-pasture': 'other' },
+        labels: { '14572': 'Odom Trust', '12401': '14550', 'davis': 'Davis Trust', '14509': 'Courtney', '14477': 'Odom Trust', '14490': 'Kenny & Tina', '14482': 'Matthew & Sarah', '14434': 'Katie Phillips', '14435': 'Pete Ball', '14420': 'Pete & Frankie', 'ball-pasture': 'Ball Pasture', '14415': 'Abshier', '14584': 'Archer', '14615': 'White Trust', '14553': 'Halbert', 'halbert-pasture': 'Halbert Pasture' },
+        built: { '14572': 'house', '14509': 'mobile', '14477': 'house', '14490': 'house', '14435': 'house', '14434': 'house', '14420': 'house', '14584': 'house', '14482': 'house', '14553': 'house', '14415': 'house' },
+        wells: [{ id: '14490', text: '~1973' }, { id: '14435', text: '1975' }, { id: '14509', text: '1976' }, { id: '14477', text: '1978' }, { id: '14482', text: '1985' }, { id: '14420', text: '2019' }]
+      }
+    ];
+
+    // Traced directly from Book 798-124, Sec 31-16-31 plat map (Page 9), and WWA GIS step_159.png
+    const GEOM = {
+      '14572':           { type: 'poly', pts: '108,18 242,18 242,118 86,118 94,88', lx: 170, ly: 48, hx: 170, hy: 86 },
+      '12401':           { type: 'poly', pts: '242,18 336,18 336,98 242,124', lx: 290, ly: 56 },
+      'davis':           { type: 'poly', pts: '86,118 242,118 242,124 176,182 136,268 84,356 56,358 44,296 68,188', lx: 118, ly: 204 },
+      '14509':           { type: 'poly', pts: '232,128 336,98 460,78 460,138 232,138', lx: 348, ly: 111, hx: 292, hy: 120, wx: 428, wy: 108 },
+      '14477':           { type: 'poly', pts: '460,78 584,66 584,138 460,138', lx: 522, ly: 88, hx: 486, hy: 121, wx: 554, wy: 116 },
+      '14584':           { type: 'poly', pts: '232,138 336,138 336,304 126,304 136,268 176,182', lx: 244, ly: 192, hx: 226, hy: 244 },
+      '14615':           { type: 'poly', pts: '126,304 336,304 336,356 84,356', lx: 224, ly: 326 },
+      '14490':           { type: 'rect', x: 336, y: 138, w: 124, h: 138, lx: 398, ly: 162, hx: 382, hy: 212, wx: 432, wy: 238 },
+      '14482':           { type: 'rect', x: 336, y: 276, w: 124, h: 82,  lx: 398, ly: 296, hx: 380, hy: 330, wx: 434, wy: 328 },
+      '14434':           { type: 'rect', x: 460, y: 138, w: 124, h: 220, lx: 522, ly: 164, hx: 522, hy: 210 },
+      '14435':           { type: 'rect', x: 606, y: 172, w: 146, h: 188, lx: 679, ly: 196, hx: 679, hy: 278, wx: 642, wy: 312 },
+      '14415':           { type: 'poly', pts: '606,72 958,42 958,172 606,172', lx: 786, ly: 100, hx: 786, hy: 138 },
+      '14420':           { type: 'rect', x: 752, y: 172, w: 206, h: 92,  lx: 855, ly: 194, hx: 855, hy: 232, wx: 786, wy: 232 },
+      'ball-pasture':    { type: 'rect', x: 752, y: 264, w: 206, h: 96,  lx: 855, ly: 310 },
+      '14553':           { type: 'poly', pts: '84,372 258,372 258,532 56,532', lx: 158, ly: 416, hx: 138, hy: 458 },
+      'halbert-pasture': { type: 'rect', x: 258, y: 372, w: 494, h: 160, lx: 505, ly: 454 }
+    };
+
+    const DISPLAY_TITLES = {
+      'davis': 'Davis',
+      'ball-pasture': '8.5 ac',
+      'halbert-pasture': '37.6 ac'
+    };
+
+    
+    let currentIdx = 0;
+    let prevRenderedIdx = null;
+    let selectedParcel = '14490';
+    let showFarms = true;
+    let mapPinnedMobile = true;
+    let inspExpanded = false;
+    let mapZoomed = false;
+    let zoomLevel = 0; // 0 = Fit (1x), 1 = 1.7x (680px), 2 = 2.4x (980px)
+    let isFullscreen = false;
+    let currentTheme = null;
+    let playTimer = null;
+    let programmaticScrollUntil = 0;
+    let fxCleanupTimer = null;
+    let storyObserver = null;
+    let lastObserverKey = '';
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    // Persistent SVG node registry
+    const nodes = {
+      shapes: {},
+      labels: {},
+      structures: {}, // { outer, inner, kind }
+      wells: {}       // { outer, text }
+    };
+
+    function createStructureShape(inner, kind) {
+      inner.innerHTML = '';
+      if (kind === 'mobile') {
+        el('rect', { x: -13, y: -5, width: 26, height: 10, rx: 2, fill: 'var(--card)', stroke: 'var(--warning)', 'stroke-width': 2 }, inner);
+      } else {
+        el('polygon', { points: '0,-10 -10,-1 10,-1', fill: 'var(--foreground)' }, inner);
+        el('rect', { x: -7, y: -1, width: 14, height: 10, fill: 'var(--card)', stroke: 'var(--foreground)', 'stroke-width': 1.6 }, inner);
+      }
+    }
+
+    function initMapNodes() {
+      const pLayer = document.getElementById('layer-parcels');
+      const mLayer = document.getElementById('layer-markers');
+      pLayer.innerHTML = '';
+      mLayer.innerHTML = '';
+
+      ALL_IDS.forEach(id => {
+        const g = GEOM[id];
+        const shape = g.type === 'poly'
+          ? el('polygon', { points: g.pts, class: 'parcel-shape', 'data-parcel': id }, pLayer)
+          : el('rect', { x: g.x, y: g.y, width: g.w, height: g.h, class: 'parcel-shape', 'data-parcel': id }, pLayer);
+
+        shape.addEventListener('click', () => {
+          selectedParcel = id;
+          openInspectorSheet();
+          updateParcelStrokes();
+          renderInspector();
+        });
+        nodes.shapes[id] = shape;
+
+        // Label group (persistent, larger high-contrast haloed SVG text for phone legibility)
+        const lg = el('g', { class: 'marker-label-group' }, mLayer);
+        const t1 = el('text', {
+          x: g.lx, y: g.ly,
+          'font-size': 16, 'font-weight': 800,
+          class: 'svg-halo',
+          fill: 'var(--foreground)', 'text-anchor': 'middle'
+        }, lg);
+        t1.textContent = DISPLAY_TITLES[id] || id;
+        const t2 = el('text', {
+          x: g.lx, y: g.ly + 16,
+          'font-size': 13.5, 'font-weight': 600,
+          class: 'svg-halo',
+          fill: 'var(--muted-foreground)', 'text-anchor': 'middle'
+        }, lg);
+        nodes.labels[id] = { group: lg, t1, t2 };
+
+        // Structure group (persistent, inner .pop-inner animates cleanly around 0,0)
+        if (g.hx !== undefined) {
+          const outer = el('g', { transform: `translate(${g.hx}, ${g.hy}) scale(1.18)`, class: 'marker-structure', style: 'opacity: 0;' }, mLayer);
+          const inner = el('g', { class: 'pop-inner' }, outer);
+          nodes.structures[id] = { outer, inner, kind: null };
+        }
+
+        // Well group (persistent, slightly larger icon & haloed bold year label)
+        if (g.wx !== undefined) {
+          const outer = el('g', { transform: `translate(${g.wx}, ${g.wy})`, class: 'marker-structure', style: 'opacity: 0;' }, mLayer);
+          const inner = el('g', { class: 'pop-inner' }, outer);
+          el('circle', { cx: 0, cy: 0, r: 8.5, fill: 'var(--card)', stroke: 'var(--link)', 'stroke-width': 2.2 }, inner);
+          el('path', { d: 'M 0,-4.8 C 2.6,-1.1 3.6,0.6 3.6,2.1 A 3.6,3.6 0 0 1 -3.6,2.1 C -3.6,0.6 -2.6,-1.1 0,-4.8 Z', fill: 'var(--link)' }, inner);
+          const wt = el('text', { x: 0, y: 21, 'font-size': 13, 'font-weight': 700, class: 'svg-halo', fill: 'var(--link)', 'text-anchor': 'middle' }, inner);
+          nodes.wells[id] = { outer, inner, text: wt, visible: false };
+        }
+      });
+    }
+
+    function updateParcelStrokes() {
+      const era = ERAS[currentIdx];
+      ALL_IDS.forEach(id => {
+        const shape = nodes.shapes[id];
+        const isSelected = selectedParcel === id;
+        const isSplit = Boolean(era.splits[id]);
+        shape.setAttribute('stroke', isSelected ? 'var(--foreground)' : 'var(--parcel-stroke)');
+        shape.setAttribute('stroke-width', isSelected ? '3.8' : '1.8');
+        if (!isSplit && !isSelected) {
+          shape.setAttribute('stroke-dasharray', '4 4');
+        } else {
+          shape.removeAttribute('stroke-dasharray');
+        }
+      });
+    }
+
+    function triggerPop(node) {
+      node.classList.remove('is-popping');
+      // force reflow
+      void node.getBoundingClientRect();
+      node.classList.add('is-popping');
+    }
+
+    function addCallout(fxLayer, id, label, colorVar) {
+      const g = GEOM[id];
+      if (!g) return;
+      const w = Math.max(52, label.length * 7.6 + 16);
+      const rawX = g.lx;
+      const cx = Math.max(w / 2 + 12, Math.min(968 - w / 2, rawX));
+      const cy = Math.max(26, g.ly - 22);
+      const cg = el('g', { transform: `translate(${cx}, ${cy})` }, fxLayer);
+      const inner = el('g', { class: 'fx-callout' }, cg);
+      el('rect', {
+        x: -w / 2, y: -11, width: w, height: 22, rx: 11,
+        fill: 'var(--card)', stroke: colorVar, 'stroke-width': 1.8
+      }, inner);
+      const t = el('text', {
+        x: 0, y: 4, 'font-size': 12, 'font-weight': 700,
+        fill: colorVar, 'text-anchor': 'middle'
+      }, inner);
+      t.textContent = label;
+    }
+
+    function playTransitionFX(prevEra, curEra) {
+      const fxLayer = document.getElementById('layer-fx');
+      fxLayer.innerHTML = '';
+      if (fxCleanupTimer) clearTimeout(fxCleanupTimer);
+      if (reducedMotion || !prevEra || prevEra.id === curEra.id) return;
+
+      const prevWells = new Set(prevEra.wells.map(w => w.id));
+      const callouts = [];
+
+      ALL_IDS.forEach(id => {
+        const g = GEOM[id];
+        const splitChanged = !prevEra.splits[id] && curEra.splits[id];
+        const ownerChanged = prevEra.owners[id] !== curEra.owners[id];
+        const prevKind = prevEra.built[id] || null;
+        const curKind = curEra.built[id] || null;
+        const builtNew = !prevKind && Boolean(curKind);
+        const upgraded = prevKind === 'mobile' && curKind === 'house';
+        const famColor = FAMILY_COLORS[curEra.owners[id] || 'other'];
+
+        // 1. Newly split parcel animated boundary sweep
+        if (splitChanged) {
+          const sweepAttrs = {
+            class: 'fx-split',
+            pathLength: '100',
+            stroke: famColor,
+            'stroke-width': '4.5'
+          };
+          g.type === 'poly'
+            ? el('polygon', { points: g.pts, ...sweepAttrs }, fxLayer)
+            : el('rect', { x: g.x, y: g.y, width: g.w, height: g.h, ...sweepAttrs }, fxLayer);
+        }
+
+        // 2. Owner change or newly split parcel pulse ring
+        if (ownerChanged || splitChanged) {
+          const pulseAttrs = { class: 'fx-pulse', stroke: famColor };
+          g.type === 'poly'
+            ? el('polygon', { points: g.pts, ...pulseAttrs }, fxLayer)
+            : el('rect', { x: g.x, y: g.y, width: g.w, height: g.h, ...pulseAttrs }, fxLayer);
+        }
+
+        // 3. Collect priority callouts (max 3 per transition)
+        if (ownerChanged && curEra.owners[id] === 'storm') {
+          callouts.push({ prio: 1, id, label: 'FAMILY!', color: 'var(--success)' });
+        } else if (upgraded) {
+          callouts.push({ prio: 2, id, label: 'UPGRADED', color: 'var(--primary)' });
+        } else if (builtNew) {
+          callouts.push({ prio: 3, id, label: 'BUILT', color: 'var(--foreground)' });
+        } else if (splitChanged) {
+          callouts.push({ prio: 4, id, label: 'SPLIT', color: famColor });
+        } else if (ownerChanged && curEra.splits[id]) {
+          callouts.push({ prio: 5, id, label: 'SOLD', color: famColor });
+        }
+      });
+
+      // 4. Newly added well double concentric ripple
+      curEra.wells.forEach(w => {
+        if (!prevWells.has(w.id) && GEOM[w.id] && GEOM[w.id].wx !== undefined) {
+          const wg = el('g', { transform: `translate(${GEOM[w.id].wx}, ${GEOM[w.id].wy})` }, fxLayer);
+          el('circle', { cx: 0, cy: 0, r: 8, stroke: 'var(--link)', class: 'fx-ripple' }, wg);
+          el('circle', { cx: 0, cy: 0, r: 8, stroke: 'var(--link)', class: 'fx-ripple', style: 'animation-delay: 240ms;' }, wg);
+          callouts.push({ prio: 2, id: w.id, label: 'WELL', color: 'var(--link)' });
+        }
+      });
+
+      // Render top 3 unique-parcel callouts
+      const seen = new Set();
+      callouts
+        .sort((a, b) => a.prio - b.prio)
+        .filter(c => {
+          if (seen.has(c.id)) return false;
+          seen.add(c.id);
+          return true;
+        })
+        .slice(0, 3)
+        .forEach(c => addCallout(fxLayer, c.id, c.label, c.color));
+
+      fxCleanupTimer = setTimeout(() => { fxLayer.innerHTML = ''; }, 2000);
+    }
+
+    function applyMapState(idx, prevIdx) {
+      const era = ERAS[idx];
+      const prevEra = prevIdx !== null ? ERAS[prevIdx] : null;
+      const wellMap = new Map(era.wells.map(w => [w.id, w.text]));
+      const prevWellSet = new Set(prevEra ? prevEra.wells.map(w => w.id) : []);
+
+      // Road evolution
+      document.getElementById('road-label').textContent = era.road;
+      const rBg = document.getElementById('road-main-bg');
+      const rDash = document.getElementById('road-main-dash');
+      const widths = [8, 10, 12, 13.5];
+      const opBg = [0.18, 0.28, 0.36, 0.42];
+      const opDash = [0.45, 0.72, 0.85, 0.92];
+      rBg.setAttribute('stroke-width', widths[era.roadStage]);
+      rBg.setAttribute('opacity', opBg[era.roadStage]);
+      rDash.setAttribute('opacity', opDash[era.roadStage]);
+
+      // Driveways draw-in
+      const d14490 = document.getElementById('drive-14490');
+      const d14553 = document.getElementById('drive-14553');
+      const d14420 = document.getElementById('drive-14420');
+      const show490 = Boolean(era.built['14490']);
+      d14490.style.strokeDashoffset = show490 ? '0' : '100';
+      d14490.style.opacity = show490 ? '0.88' : '0.15';
+      d14553.style.strokeDashoffset = era.splits['14553'] ? '0' : '100';
+      d14553.style.opacity = era.splits['14553'] ? '0.8' : '0';
+      d14420.style.strokeDashoffset = era.splits['14420'] ? '0' : '100';
+      d14420.style.opacity = era.splits['14420'] ? '0.85' : '0';
+
+      // WWA 4" water main animated draw
+      document.querySelectorAll('.wwa-pipe').forEach((p, i) => {
+        p.style.transitionDelay = era.wwa ? `${i * 120}ms` : '0ms';
+        p.style.strokeDashoffset = era.wwa ? '0' : '100';
+        p.style.opacity = era.wwa ? '1' : '0';
+      });
+      document.querySelectorAll('.wwa-dot').forEach(dot => {
+        dot.style.opacity = era.wwa ? '1' : '0';
+        dot.style.transform = era.wwa ? 'scale(1)' : 'scale(0.3)';
+      });
+      document.getElementById('wwa-label-group').style.opacity = era.wwa ? '1' : '0';
+
+      // Update persistent parcel fills, labels, houses & wells
+      ALL_IDS.forEach(id => {
+        const fam = era.owners[id] || 'other';
+        const isSplit = Boolean(era.splits[id]);
+        const shape = nodes.shapes[id];
+        shape.setAttribute('fill', FAMILY_COLORS[fam]);
+        const opVar = !isSplit ? 'var(--op-unsplit)' : (fam === 'storm' ? 'var(--op-storm)' : 'var(--op-split)');
+        shape.style.fillOpacity = opVar;
+
+        const lbl = nodes.labels[id];
+        const sub = era.labels[id] || '';
+        const showTitle = isSplit || Boolean(sub);
+        lbl.group.style.opacity = showTitle ? '1' : '0';
+        lbl.t2.textContent = sub;
+
+        const st = nodes.structures[id];
+        if (st) {
+          const curKind = era.built[id] || null;
+          const prevKind = prevEra ? (prevEra.built[id] || null) : null;
+          if (curKind) {
+            if (st.kind !== curKind) {
+              createStructureShape(st.inner, curKind);
+              st.kind = curKind;
+            }
+            st.outer.style.opacity = '1';
+            if (prevEra && prevKind !== curKind) triggerPop(st.outer);
+          } else {
+            st.outer.style.opacity = '0';
+          }
+        }
+
+        const wn = nodes.wells[id];
+        if (wn) {
+          if (wellMap.has(id)) {
+            wn.text.textContent = wellMap.get(id);
+            wn.outer.style.opacity = '1';
+            if (prevEra && !prevWellSet.has(id)) triggerPop(wn.outer);
+            wn.visible = true;
+          } else {
+            wn.outer.style.opacity = '0';
+            wn.visible = false;
+          }
+        }
+      });
+
+      updateParcelStrokes();
+      playTransitionFX(prevEra, era);
+    }
+
+    function updateFarmToggleBtn() {
+      const btn = document.getElementById('btn-farms');
+      btn.textContent = showFarms ? '✓ 1970 Farms' : '1970 Farms';
+      btn.style.background = showFarms ? 'var(--primary)' : 'var(--background)';
+      btn.style.color = showFarms ? 'var(--primary-foreground)' : 'var(--foreground)';
+      btn.style.borderColor = showFarms ? 'var(--primary)' : 'var(--border)';
+      document.getElementById('layer-farms').style.opacity = showFarms ? '1' : '0';
+    }
+
+    function renderEraBar() {
+      const bar = document.getElementById('era-bar');
+      bar.innerHTML = ERAS.map((era, i) => `
+        <button type="button" data-idx="${i}" role="tab" aria-selected="${i === currentIdx}"
+          class="era-btn">
+          ${era.short}
+        </button>
+      `).join('');
+      bar.querySelectorAll('.era-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopPlay();
+          goToEra(Number(btn.dataset.idx), { scrollMap: true });
+        });
+      });
+    }
+
+    function updateEraBarActive() {
+      const bar = document.getElementById('era-bar');
+      bar.querySelectorAll('.era-btn').forEach((btn, i) => {
+        const active = i === currentIdx;
+        btn.setAttribute('aria-selected', String(active));
+        btn.style.background = active ? 'var(--primary)' : 'var(--background)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+        if (active && bar.scrollWidth> bar.clientWidth) {
+          const left = btn.offsetLeft - bar.clientWidth / 2 + btn.clientWidth / 2;
+          bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        }
+      });
+    }
+
+    function renderStoryFeed() {
+      const feed = document.getElementById('story-feed');
+      feed.innerHTML = ERAS.map((era, i) => {
+        const catColor = CATEGORY_COLORS[era.category] || 'var(--primary)';
+        const chipsHtml = (era.focusParcels || []).map(pid => `
+          <button type="button" data-parcel="${pid}"
+            class="parcel-chip">
+            ${pid === 'davis' ? 'Davis (25.85 ac)' : pid === 'ball-pasture' ? 'Ball Pasture' : pid === 'halbert-pasture' ? 'Hall/Halbert' : pid === '12401' ? '14550 (12401)' : pid}
+          </button>
+        `).join('');
+
+        return `
+          <article id="chapter-${i}" data-idx="${i}"
+            class="story-chapter"
+            role="button" tabindex="0" aria-label="Chapter ${i + 1}: ${era.short} — ${era.title}">
+            <div class="chapter-top">
+              <div class="chapter-badges">
+                <span class="chapter-year">${era.short}</span>
+                <span class="chapter-cat" style="border-color: ${catColor}; color: ${catColor};">${era.category}</span>
+              </div>
+              <span class="chapter-step tabular">Ch. ${i + 1} of ${ERAS.length}</span>
+            </div>
+            <h3 class="chapter-title">${era.title}</h3>
+            <p class="chapter-desc">${era.desc}</p>
+            <ul class="chapter-bullets">
+              ${era.bullets.map(b => `<li><span class="bullet-dot">•</span><span>${b}</span></li>`).join('')}
+            </ul>
+            <div class="chapter-focus">
+              <span>Focus:</span>
+              ${chipsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('.story-chapter').forEach(card => {
+        card.addEventListener('click', () => {
+          stopPlay();
+          goToEra(Number(card.dataset.idx), { scrollMap: false });
+        });
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            stopPlay();
+            goToEra(Number(card.dataset.idx), { scrollMap: false });
+          }
+        });
+      });
+
+      feed.querySelectorAll('.parcel-chip').forEach(chip => {
+        chip.addEventListener('click', e => {
+          e.stopPropagation();
+          const pid = chip.dataset.parcel;
+          const parentCard = chip.closest('.story-chapter');
+          if (parentCard) {
+            const idx = Number(parentCard.dataset.idx);
+            if (idx !== currentIdx) goToEra(idx, { scrollMap: false });
+          }
+          selectedParcel = pid;
+          openInspectorSheet();
+          updateParcelStrokes();
+          renderInspector();
+          if (window.innerWidth >= 1024) ensureMapVisible();
+        });
+      });
+    }
+
+    function updateChapterUI() {
+      const era = ERAS[currentIdx];
+      document.getElementById('stat-year').textContent = era.short;
+      document.getElementById('stat-houses').textContent = era.houses;
+      document.getElementById('stat-family').textContent = `${era.familyHomes} ${era.familyHomes === 1 ? 'home' : 'homes'}`;
+      document.getElementById('stat-wells').textContent = era.wells.length;
+      document.getElementById('stat-road').textContent = era.road;
+
+      const pct = Math.round(((currentIdx + 1) / ERAS.length) * 100);
+      document.getElementById('timeline-progress').style.width = `${pct}%`;
+
+      const lbl = document.getElementById('map-era-label');
+      lbl.textContent = era.short;
+      lbl.classList.remove('year-swap');
+      void lbl.offsetWidth;
+      lbl.classList.add('year-swap');
+      document.getElementById('map-chapter-step').textContent = `Ch. ${currentIdx + 1} / ${ERAS.length}`;
+
+      const chipsEl = document.getElementById('change-chips');
+      const catColor = CATEGORY_COLORS[era.category] || 'var(--primary)';
+      chipsEl.innerHTML = (era.chips || []).map(c =>
+        `<span class="change-chip" style="border-color: ${catColor}; color: ${catColor}; background: var(--background);">${c}</span>`
+      ).join('');
+      chipsEl.classList.remove('year-swap');
+      void chipsEl.offsetWidth;
+      chipsEl.classList.add('year-swap');
+
+      const cap = document.getElementById('map-live-caption');
+      document.getElementById('live-title').textContent = era.title;
+      const liveCat = document.getElementById('live-category');
+      liveCat.textContent = era.category;
+      liveCat.style.borderColor = catColor;
+      liveCat.style.color = catColor;
+      liveCat.style.background = 'var(--card)';
+      // Show concise 1–2 sentence caption inside the sticky map card
+      const firstSentenceMatch = era.desc.match(/^.*?[.!?](?:\s|$)/);
+      document.getElementById('live-desc').textContent = firstSentenceMatch && firstSentenceMatch[0].length < 210
+        ? firstSentenceMatch[0].trim()
+        : era.desc;
+      cap.classList.remove('year-swap');
+      void cap.offsetWidth;
+      cap.classList.add('year-swap');
+
+      syncControlButtons();
+
+      document.querySelectorAll('.story-chapter').forEach((card, i) => {
+        card.classList.toggle('is-active', i === currentIdx);
+      });
+    }
+
+    function setInspectorExpanded(expanded) {
+      inspExpanded = Boolean(expanded);
+      document.getElementById('insp-body').style.display = inspExpanded ? 'block' : 'none';
+      document.getElementById('btn-toggle-insp').textContent = inspExpanded ? 'Hide Details' : 'Show Parcel Details';
+    }
+
+    function openInspectorSheet() {
+      setInspectorExpanded(true);
+      if (window.innerWidth < 1024) {
+        const ov = document.getElementById('insp-overlay');
+        ov.classList.add('is-open');
+        ov.setAttribute('aria-modal', 'true');
+      }
+    }
+
+    function closeInspectorSheet() {
+      const ov = document.getElementById('insp-overlay');
+      ov.classList.remove('is-open');
+      ov.setAttribute('aria-modal', 'false');
+    }
+
+    function syncControlButtons() {
+      const atStart = currentIdx === 0;
+      const atEnd = currentIdx === ERAS.length - 1;
+      const playing = Boolean(playTimer);
+      document.getElementById('btn-prev').disabled = atStart;
+      document.getElementById('btn-next').disabled = atEnd;
+      document.getElementById('map-prev').disabled = atStart;
+      document.getElementById('map-next').disabled = atEnd;
+      document.getElementById('btn-play').textContent = playing ? '⏸ Pause' : '▶ Play Story';
+      document.getElementById('map-play').textContent = playing ? '⏸ Pause' : '▶ Play';
+      document.getElementById('btn-jump').textContent = atEnd ? 'Restart 1970' : 'Jump to 2026';
+      document.getElementById('map-card').classList.toggle('is-playing', playing);
+    }
+
+    function updatePinButton() {
+      const stage = document.getElementById('left-stage');
+      const btn = document.getElementById('btn-pin');
+      stage.classList.toggle('is-pinned-mobile', mapPinnedMobile);
+      btn.textContent = mapPinnedMobile ? '📌 Pinned' : 'Pin Map';
+      btn.style.background = mapPinnedMobile ? 'var(--primary)' : 'var(--background)';
+      btn.style.color = mapPinnedMobile ? 'var(--primary-foreground)' : 'var(--foreground)';
+      btn.style.borderColor = mapPinnedMobile ? 'var(--primary)' : 'var(--border)';
+    }
+
+    function ensureMapVisible() {
+      if (isFullscreen) return;
+      const card = document.getElementById('map-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const comfortable = rect.top >= -8 && rect.bottom <= window.innerHeight + 16;
+      if (!comfortable) {
+        programmaticScrollUntil = Date.now() + 850;
+        card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+
+    function renderInspector() {
+      const era = ERAS[currentIdx];
+      const info = PARCEL_INFO[selectedParcel];
+      const fam = era.owners[selectedParcel] || 'other';
+      const pill = document.getElementById('insp-family-pill');
+      pill.textContent = FAMILY_NAMES[fam];
+      pill.style.borderColor = FAMILY_COLORS[fam];
+      pill.style.color = 'var(--foreground)';
+      pill.style.backgroundColor = 'var(--background)';
+
+      const ob = document.getElementById('insp-origin-banner');
+      ob.textContent = `Original 1970 Farm: ${info.origin}`;
+      ob.style.borderColor = info.originColor;
+      ob.style.color = info.originColor;
+      ob.style.backgroundColor = 'var(--background)';
+
+      document.getElementById('insp-title').textContent = info.address;
+      document.getElementById('insp-kv-grid').innerHTML = [
+        ['Parcel ID', `<span class="mono">${info.parcel}</span>`],
+        ['Acreage', info.acres],
+        ['Built (Ledger Verified)', info.built],
+        ['Well', info.well]
+      ].map(([k, v]) => `
+        <div class="insp-kv">
+          <dt>${k}</dt>
+          <dd>${v}</dd>
+        </div>
+      `).join('');
+
+      document.getElementById('insp-chain').textContent = info.chain;
+      document.getElementById('insp-note').textContent = info.note;
+    }
+
+    function goToEra(idx, opts = { scrollMap: false }) {
+      if (idx < 0 || idx >= ERAS.length) return;
+      const changed = idx !== currentIdx || prevRenderedIdx === null;
+      const oldIdx = prevRenderedIdx;
+      currentIdx = idx;
+      prevRenderedIdx = idx;
+
+      if (changed) {
+        updateEraBarActive();
+        updateChapterUI();
+        applyMapState(currentIdx, oldIdx);
+        renderInspector();
+        if (zoomLevel > 0) centerMapOnFocus();
+      }
+
+      if (opts.scrollMap) {
+        ensureMapVisible();
+      }
+    }
+
+    function stopPlay() {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      syncControlButtons();
+    }
+
+    function togglePlay() {
+      if (playTimer) { stopPlay(); return; }
+      if (currentIdx === ERAS.length - 1) goToEra(0, { scrollMap: false });
+      programmaticScrollUntil = Date.now() + 850;
+      if (!isFullscreen) {
+        const mapCard = document.getElementById('map-card');
+        if (mapCard) {
+          mapCard.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+      playTimer = setInterval(() => {
+        if (currentIdx < ERAS.length - 1) {
+          goToEra(currentIdx + 1, { scrollMap: false });
+        } else {
+          stopPlay();
+        }
+      }, 3600);
+      syncControlButtons();
+    }
+
+    function setupScrollObserver() {
+      if (!('IntersectionObserver' in window)) return;
+      const isDesktop = window.innerWidth >= 1024;
+      const key = `${isDesktop}-${mapPinnedMobile}`;
+      if (storyObserver && key === lastObserverKey) return;
+      if (storyObserver) storyObserver.disconnect();
+      lastObserverKey = key;
+
+      // Keep active band right beside the map on desktop, or just beneath the pinned map on narrow viewports
+      const rootMargin = isDesktop
+        ? '-25% 0px -55% 0px'
+        : mapPinnedMobile
+          ? '-46% 0px -40% 0px'
+          : '-25% 0px -55% 0px';
+
+      storyObserver = new IntersectionObserver((entries) => {
+        if (Date.now() < programmaticScrollUntil || playTimer || isFullscreen) return;
+        let bestEntry = null;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
+              bestEntry = entry;
+            }
+          }
+        }
+        if (bestEntry) {
+          const idx = Number(bestEntry.target.dataset.idx);
+          if (!Number.isNaN(idx) && idx !== currentIdx) {
+            goToEra(idx, { scrollMap: false });
+          }
+        }
+      }, {
+        root: null,
+        rootMargin,
+        threshold: [0, 0.25, 0.6]
+      });
+
+      document.querySelectorAll('.story-chapter').forEach(card => storyObserver.observe(card));
+    }
+
+    // Wire controls
+    document.getElementById('btn-farms').addEventListener('click', () => {
+      showFarms = !showFarms;
+      updateFarmToggleBtn();
+    });
+    document.getElementById('btn-pin').addEventListener('click', () => {
+      mapPinnedMobile = !mapPinnedMobile;
+      updatePinButton();
+      setupScrollObserver();
+    });
+    const goPrev = () => { stopPlay(); if (currentIdx > 0) goToEra(currentIdx - 1, { scrollMap: true }); };
+    const goNext = () => { stopPlay(); if (currentIdx < ERAS.length - 1) goToEra(currentIdx + 1, { scrollMap: true }); };
+    document.getElementById('btn-prev').addEventListener('click', goPrev);
+    document.getElementById('btn-next').addEventListener('click', goNext);
+    document.getElementById('map-prev').addEventListener('click', goPrev);
+    document.getElementById('map-next').addEventListener('click', goNext);
+    document.getElementById('btn-play').addEventListener('click', togglePlay);
+    document.getElementById('map-play').addEventListener('click', togglePlay);
+    document.getElementById('btn-jump').addEventListener('click', () => {
+      stopPlay();
+      const target = currentIdx === ERAS.length - 1 ? 0 : ERAS.length - 1;
+      goToEra(target, { scrollMap: true });
+    });
+    document.getElementById('btn-toggle-insp').addEventListener('click', () => {
+      setInspectorExpanded(!inspExpanded);
+    });
+    document.getElementById('btn-close-insp').addEventListener('click', closeInspectorSheet);
+    document.getElementById('insp-backdrop').addEventListener('click', closeInspectorSheet);
+    document.addEventListener('keydown', e => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'Escape') {
+        if (document.getElementById('insp-overlay').classList.contains('is-open')) {
+          closeInspectorSheet();
+        } else if (isFullscreen) {
+          toggleFullscreen(false);
+        }
+      } else if (e.key === 'ArrowRight') {
+        goNext();
+      } else if (e.key === 'ArrowLeft') {
+        goPrev();
+      }
+    });
+    window.addEventListener('resize', () => {
+      setupScrollObserver();
+      if (window.innerWidth >= 1024) {
+        closeInspectorSheet();
+      }
+    });
+
+    function centerMapOnFocus() {
+      const scroller = document.querySelector('.svg-scroll');
+      if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
+      const era = ERAS[currentIdx];
+      const focus = (era && era.focusParcels && era.focusParcels.length) ? era.focusParcels : ['14490'];
+      const xs = focus.map(id => GEOM[id] ? GEOM[id].lx : 460);
+      const avgX = xs.reduce((a, b) => a + b, 0) / xs.length;
+      const targetPx = (avgX / 980) * scroller.scrollWidth - scroller.clientWidth / 2;
+      scroller.scrollTo({ left: Math.max(0, targetPx), behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+
+    function updateZoomButton() {
+      const svg = document.getElementById('rhapsody-map');
+      const btn = document.getElementById('btn-zoom');
+      mapZoomed = zoomLevel > 0;
+      svg.classList.toggle('is-zoomed-1', zoomLevel === 1);
+      svg.classList.toggle('is-zoomed-2', zoomLevel === 2);
+      const labels = ['🔍 1×', '🔍 1.7×', '🔍 2.4×'];
+      btn.textContent = labels[zoomLevel];
+      btn.classList.toggle('btn-active', zoomLevel > 0);
+    }
+
+    function toggleFullscreen(forceState) {
+      isFullscreen = typeof forceState === 'boolean' ? forceState : !isFullscreen;
+      document.getElementById('map-card').classList.toggle('is-fullscreen', isFullscreen);
+      document.body.classList.toggle('has-fullscreen', isFullscreen);
+      const btn = document.getElementById('btn-fullscreen');
+      btn.textContent = isFullscreen ? '✕ Exit' : '⛶ Full';
+      btn.classList.toggle('btn-active', isFullscreen);
+      if (isFullscreen && zoomLevel > 0) setTimeout(centerMapOnFocus, 60);
+    }
+
+    function resolveInitialTheme() {
+      try {
+        const saved = localStorage.getItem('rhapsody-theme');
+        if (saved === 'light' || saved === 'dark') return saved;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('btn-theme');
+      if (btn) {
+        btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      try { localStorage.setItem('rhapsody-theme', theme); } catch (e) {}
+    }
+
+    function syncLegendForViewport() {
+      const leg = document.getElementById('legend-details');
+      if (!leg) return;
+      if (window.innerWidth >= 640) {
+        leg.setAttribute('open', '');
+      } else {
+        leg.removeAttribute('open');
+      }
+    }
+
+    // Wire standalone controls
+    document.getElementById('btn-zoom').addEventListener('click', () => {
+      zoomLevel = (zoomLevel + 1) % 3;
+      updateZoomButton();
+      if (zoomLevel > 0) {
+        requestAnimationFrame(centerMapOnFocus);
+      } else {
+        const scroller = document.querySelector('.svg-scroll');
+        if (scroller) scroller.scrollTo({ left: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+    });
+    document.getElementById('btn-fullscreen').addEventListener('click', () => toggleFullscreen());
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 640) {
+        const leg = document.getElementById('legend-details');
+        if (leg && !leg.hasAttribute('open')) leg.setAttribute('open', '');
+      }
+    });
+
+    // Boot
+    initMapNodes();
+    renderEraBar();
+    renderStoryFeed();
+    updateFarmToggleBtn();
+    updatePinButton();
+    updateZoomButton();
+    applyTheme(resolveInitialTheme());
+    syncLegendForViewport();
+    goToEra(0, { scrollMap: false });
+    setupScrollObserver();
+  
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-# Rhapsody Rd & Bethel Blacktop Evolution (1970–2026)
+# Rhapsody Rd & Bethel Blacktop Evolution (1832–2026)
 
-An interactive, single-file scrollytelling map tracking 56 years of property splits, deed transfers, house builds, water wells, and road/utility changes across 16 parcels in Section 31, Township 16N, Range 31W (Washington County, Arkansas).
+An interactive, single-file scrollytelling map tracking 194 years of federal land patents, 1908 plat records, property splits, deed transfers, house builds, water wells, and road/utility changes across 16 parcels in Section 31, Township 16N, Range 31W (Washington County, Arkansas).
 
 **Live Demo:** https://mjstorm94.github.io/rhapsody-rd-history/
 
@@ -37,7 +37,10 @@ All data lives inside one `<script>` block in [`index.html`](index.html):
    - `labels`, `built` (`'house'` or `'mobile'`), `wells`, `road`, `roadStage` (`0`–`3`), and `wwa` (`true`/`false` utility line draw-in)
 6. **Update the bottom 4-card summary & `<title>`** to match your location and research sources.
 
-> **Tip:** Check your county assessor's online portal (e.g., actDataScout in Arkansas) for historical property ledgers, deed books/pages, and survey plats — they often show exact build years and pre-split parcel history.
+> **Tip:** Check three free Arkansas sources when researching your own family tract:
+> - **BLM General Land Office** (`glorecords.blm.gov`) for original 1830s–1860s federal land patents & survey plats.
+> - **County Archives historical deed books & plat books** (e.g., Washington County Archives at `chronicle.washingtoncountyar.gov` for 1834–1991 deeds and the 1908 Plat Book).
+> - **County assessor portals** (e.g., `actDataScout`) for modern property ledgers, deed books/pages, and survey plats — they often show exact build years and pre-split parcel history.
 
 ## Hosting Options (Free)
 
